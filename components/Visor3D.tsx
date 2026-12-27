@@ -13,7 +13,7 @@ export default function Visor3D({ rutaArchivo, titulo }: Visor3DProps) {
     if (!document.querySelector('script[src*="model-viewer"]')) {
       const script = document.createElement("script");
       script.type = "module";
-      script.src = "https://googleapis.com";
+      script.src = "https://googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js";
       document.head.appendChild(script);
     }
   }, []);

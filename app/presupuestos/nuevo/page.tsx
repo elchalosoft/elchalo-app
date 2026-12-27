@@ -497,6 +497,51 @@ export default function NuevoPresupuestoPage() {
                     <option value="escaleras">🪜 Subida por Escaleras (+$45.000)</option>
                   </select>
                 </div>
+                                <div className="sm:col-span-3">
+                  <label className="block text-xs font-bold text-slate-600 mb-1">
+                    🧊 Diseño 3D del Mueble (.glb - Opcional):
+                  </label>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <input
+                      type="file"
+                      accept=".glb"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        if (file.size > 900 * 1024) {
+                          setArchivo3d(`uploads/${file.name}`);
+                          alert(
+                            `📦 Archivo pesado (${(file.size / 1024 / 1024).toFixed(1)} MB). Copia "${file.name}" en tu carpeta public/uploads/ antes de hacer git push.`
+                          );
+                        } else {
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            if (typeof reader.result === "string") {
+                              setArchivo3d(reader.result);
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      }}
+                      className="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-amber-400 hover:file:bg-slate-800 cursor-pointer"
+                    />
+                    {archivo3d && (
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">
+                          ✅ Modelo 3D listo
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setArchivo3d("")}
+                          className="text-xs text-red-500 font-bold hover:underline cursor-pointer"
+                        >
+                          Quitar
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
