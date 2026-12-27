@@ -26,6 +26,9 @@ export default function NuevoPresupuestoPage() {
   const [guardando, setGuardando] = useState(false);
   const [clientesLista, setClientesLista] = useState<any[]>([]);
   const [clienteSeleccionadoId, setClienteSeleccionadoId] = useState("");
+    const [insumosLista, setInsumosLista] = useState<any[]>([]);
+  const [insumoSeleccionadoId, setInsumoSeleccionadoId] = useState("");
+
   const router = useRouter();
 
   // 1. DATOS DEL CLIENTE Y PROYECTO
@@ -83,7 +86,25 @@ export default function NuevoPresupuestoPage() {
     });
     return () => unsub();
   }, [user]);
+  // CARGAR CATÁLOGO DE INSUMOS PARA COTIZAR EN 1 CLIC
+  useEffect(() => {
+    if (!user) return;
+    const q = query(collection(db, "insumos"), orderBy("nombre", "asc"));
+    const unsub = onSnapshot(q, (snapshot) => {
+      setInsumosLista(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+    });
+    return () => unsub();
+  }, [user]);
 
+  const handleSeleccionarInsumo = (idInsumo: string, cantidadActual: number) => {
+    setInsumoSeleccionadoId(idInsumo);
+    if (!idInsumo) return;
+    const encontrado = insumosLista.find((i) => i.id === idInsumo);
+    if (encontrado) {
+      setMatDesc(`${encontrado.nombre} (${encontrado.unidad})`);
+      setMatCosto(String(encontrado.precio_unitario * (cantidadActual || 1)));
+    }
+  };
   const aplicarDatosCliente = (c: any) => {
     setClienteSeleccionadoId(c.id);
     setCliente(c.nombre || "");
@@ -222,6 +243,7 @@ export default function NuevoPresupuestoPage() {
           <Link href="/gastos" className="text-amber-400 hover:text-amber-300 font-bold">
             💸 Libro Gastos
           </Link>
+          <Link href="/insumos" className="text-white hover:text-amber-400">🪵 Catálogo Precios</Link>
           <button
             onClick={handleLogout}
             className="text-red-400 border border-red-400/40 bg-red-950/40 px-3 py-1 rounded-full hover:bg-red-900/60 cursor-pointer"
@@ -310,6 +332,24 @@ export default function NuevoPresupuestoPage() {
               <h2 className="text-sm font-bold text-slate-800 uppercase border-b border-slate-100 pb-2 mb-4">
                 2. Insumos, Tableros y Herrajes
               </h2>
+              {/* SELECTOR RÁPIDO DESDE CATÁLOGO DE PRECIOS */}
+              <div className="mb-3 bg-blue-50/60 border border-blue-200 p-2.5 rounded-lg">
+                <label className="block text-[11px] font-bold text-blue-900 mb-1">
+                  🪵 Elegir desde tu Catálogo de Precios (Opcional):
+                </label>
+                <select
+                  value={insumoSeleccionadoId}
+                  onChange={(e) => handleSeleccionarInsumo(e.target.value, matCant)}
+                  className="w-full p-2 border border-blue-300 rounded-md text-xs bg-white"
+                >
+                  <option value="">-- Escribir material manual --</option>
+                  {insumosLista.map((ins) => (
+                    <option key={ins.id} value={ins.id}>
+                      {ins.nombre} — {formatoCLP(ins.precio_unitario)} / {ins.unidad}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
                 <input

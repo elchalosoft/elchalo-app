@@ -141,6 +141,7 @@ export default function GastosPage() {
             📊 Panel General
           </Link>
           <Link href="/clientes" className="text-white hover:text-amber-400">👥 Clientes</Link>
+          <Link href="/insumos" className="text-white hover:text-amber-400">🪵 Catálogo Precios</Link>
           <Link href="/gastos" className="text-amber-400 font-bold">
             💸 Libro Gastos
           </Link>

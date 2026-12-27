@@ -125,6 +125,7 @@ export default function ClientesPage() {
           <Link href="/clientes" className="text-amber-400 font-bold">
             👥 Clientes
           </Link>
+          <Link href="/insumos" className="text-white hover:text-amber-400">🪵 Catálogo Precios</Link>
           <Link href="/gastos" className="text-white hover:text-amber-400">
             💸 Libro Gastos
           </Link>

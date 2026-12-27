@@ -93,6 +93,7 @@ export default function DashboardPage() {
             📊 Panel General
           </Link>
           <Link href="/clientes" className="text-white hover:text-amber-400">👥 Clientes</Link>
+          <Link href="/insumos" className="text-white hover:text-amber-400">🪵 Catálogo Precios</Link>
           <Link href="/gastos" className="text-amber-400 hover:text-amber-300 font-bold">
             💸 Libro Gastos
           </Link>
