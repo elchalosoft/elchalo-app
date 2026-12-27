@@ -13,6 +13,7 @@ import {
 import { auth, db } from "../../../lib/firebase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Navbar from "@/components/Navbar";
 
 interface MaterialItem {
   descripcion: string;
@@ -229,29 +230,7 @@ export default function NuevoPresupuestoPage() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 pb-12">
       {/* MENÚ SUPERIOR */}
-      <nav className="bg-slate-900 text-white px-6 py-3 flex flex-wrap items-center justify-between shadow-md">
-        <div className="flex items-center gap-3">
-          <img src="/logo.png" alt="Logo" className="h-9 w-auto rounded" />
-          <span className="font-bold tracking-wide text-amber-400">ELCHALO MUEBLES</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4 text-sm font-medium mt-2 sm:mt-0">
-          <Link href="/dashboard" className="text-white hover:text-amber-400">
-            📊 Panel General
-          </Link>
-          <Link href="/clientes" className="text-white hover:text-amber-400">👥 Clientes</Link>
-          <Link href="/gastos" className="text-amber-400 hover:text-amber-300 font-bold">
-            💸 Libro Gastos
-          </Link>
-          <Link href="/insumos" className="text-white hover:text-amber-400">🪵 Catálogo Precios</Link>
-          <button
-            onClick={handleLogout}
-            className="text-red-400 border border-red-400/40 bg-red-950/40 px-3 py-1 rounded-full hover:bg-red-900/60 cursor-pointer"
-          >
-            🚪 Salir
-          </button>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="max-w-7xl mx-auto p-6">
         <h1 className="text-xl font-bold text-slate-800 mb-6">
