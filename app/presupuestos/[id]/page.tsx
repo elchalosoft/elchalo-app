@@ -131,7 +131,12 @@ export default function FichaPresupuestoPage() {
           >
             📄 Imprimir / Guardar PDF
           </button>
-
+                    <Link
+            href={`/presupuestos/${id}/editar`}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md"
+          >
+            ✏️ Editar Obra
+          </Link>
           <button
             onClick={handleEliminar}
             className="bg-red-950/60 border border-red-500/40 text-red-400 hover:bg-red-900/60 px-2.5 py-2 rounded-md cursor-pointer"
