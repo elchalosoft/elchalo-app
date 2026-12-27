@@ -47,6 +47,9 @@ export default function Navbar() {
         >
           + Nuevo Presupuesto
         </Link>
+                <Link href="/perfil" className={linkClass("/perfil")}>
+          🔐 Seguridad
+        </Link>
         <button
           onClick={handleLogout}
           className="text-red-400 border border-red-400/40 bg-red-950/40 px-3 py-1 rounded-full hover:bg-red-900/60 cursor-pointer"
