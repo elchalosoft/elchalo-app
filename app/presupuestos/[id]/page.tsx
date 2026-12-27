@@ -6,6 +6,8 @@ import { doc, getDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { auth, db } from "../../../lib/firebase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Visor3D from "../../../components/Visor3D";
+
 
 export default function FichaPresupuestoPage() {
   const [user, setUser] = useState<any>(null);
@@ -205,6 +207,10 @@ export default function FichaPresupuestoPage() {
             </p>
           </div>
         </div>
+{/* VISOR 3D INTERACTIVO (Se oculta automáticamente al imprimir PDF) */}
+{pedido.archivo_3d && (
+  <Visor3D rutaArchivo={pedido.archivo_3d} titulo={pedido.nombre_proyecto} />
+)}
 
         {/* TABLA DE INSUMOS Y MATERIALES */}
         <h3 className="text-sm font-bold text-slate-800 border-b-2 border-slate-100 pb-2 mb-3">

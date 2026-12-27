@@ -30,6 +30,8 @@ export default function EditarPresupuestoPage() {
   const [insumosLista, setInsumosLista] = useState<any[]>([]);
   const [insumoSeleccionadoId, setInsumoSeleccionadoId] = useState("");
   const router = useRouter();
+  const [archivo3d, setArchivo3d] = useState("");
+
 
   // Campos editables
   const [cliente, setCliente] = useState("");
@@ -90,6 +92,7 @@ export default function EditarPresupuestoPage() {
         setViajesBarraca(Number(d.log_viajes_barraca) || 0);
         setKmCliente(Number(d.log_km_cliente) || 0);
         setTipoAcceso(d.log_tipo_acceso || "normal");
+        setArchivo3d(d.archivo_3d || "");
       } else {
         alert("Presupuesto no encontrado.");
         router.push("/dashboard");
@@ -182,6 +185,8 @@ export default function EditarPresupuestoPage() {
         total_final: totalFinal,
         abono: Number(abono),
         saldo_pendiente: saldoPendiente,
+        archivo_3d: archivo3d.trim(),
+
       });
 
       router.push(`/presupuestos/${id}`);
@@ -277,6 +282,19 @@ export default function EditarPresupuestoPage() {
                   />
                 </div>
               </div>
+              <div className="sm:col-span-2">
+  <label className="block text-xs font-bold text-slate-600 mb-1">
+    🧊 Archivo Diseño 3D (.glb en public/uploads/ - Opcional):
+  </label>
+  <input
+    type="text"
+    placeholder="Ej: uploads/mesa_centro.glb"
+    value={archivo3d}
+    onChange={(e) => setArchivo3d(e.target.value)}
+    className="w-full p-2.5 border border-slate-300 rounded-md text-sm"
+  />
+</div>
+
             </div>
 
             {/* BLOQUE 2: MATERIALES */}

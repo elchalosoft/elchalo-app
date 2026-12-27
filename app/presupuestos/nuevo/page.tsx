@@ -29,6 +29,8 @@ export default function NuevoPresupuestoPage() {
   const [clienteSeleccionadoId, setClienteSeleccionadoId] = useState("");
     const [insumosLista, setInsumosLista] = useState<any[]>([]);
   const [insumoSeleccionadoId, setInsumoSeleccionadoId] = useState("");
+  const [archivo3d, setArchivo3d] = useState("");
+
 
   const router = useRouter();
 
@@ -201,6 +203,7 @@ export default function NuevoPresupuestoPage() {
         saldo_pendiente: saldoPendiente,
         creado_en: serverTimestamp(),
         fecha_emision: new Date().toLocaleDateString("es-CL"),
+        archivo_3d: archivo3d.trim(),
       });
 
       // Redirigimos directo a la ficha / vista previa del PDF recién creado
