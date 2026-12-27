@@ -1,11 +1,10 @@
 "use client";
 
-export const dynamic = "force-dynamic";
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { auth, db } from "../../../lib/firebase";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function FichaPresupuestoPage() {
@@ -13,12 +12,14 @@ export default function FichaPresupuestoPage() {
   const [pedido, setPedido] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [nuevoAbono, setNuevoAbono] = useState("");
+  const [id, setId] = useState<string>("");
   const router = useRouter();
-  const params = useParams();
-  const id = params?.id as string;
 
-  // 1. CANDADO DE SEGURIDAD
+  // 1. CANDADO DE SEGURIDAD Y LECTURA DE ID DESDE URL
   useEffect(() => {
+    const pathId = window.location.pathname.split("/").pop() || "";
+    setId(pathId);
+
     const unsub = onAuthStateChanged(auth, (currentUser) => {
       if (!currentUser) {
         router.push("/");
@@ -31,7 +32,7 @@ export default function FichaPresupuestoPage() {
 
   // 2. CARGAR DATOS DEL PRESUPUESTO DESDE FIRESTORE
   useEffect(() => {
-    if (!user || !id) return;
+    if (!user || !id || id === "[id]") return;
 
     const cargarPedido = async () => {
       const snap = await getDoc(doc(db, "ordenes", id));
@@ -48,7 +49,6 @@ export default function FichaPresupuestoPage() {
 
     cargarPedido();
   }, [user, id, router]);
-
   // 3. ACTUALIZAR ABONO EN VIVO
   const handleActualizarAbono = async () => {
     const abonoNum = Number(nuevoAbono) || 0;
