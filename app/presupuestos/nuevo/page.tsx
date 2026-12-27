@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import {
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp,
+} from "firebase/firestore";
 import { auth, db } from "../../../lib/firebase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -17,6 +24,8 @@ export default function NuevoPresupuestoPage() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [guardando, setGuardando] = useState(false);
+  const [clientesLista, setClientesLista] = useState<any[]>([]);
+  const [clienteSeleccionadoId, setClienteSeleccionadoId] = useState("");
   const router = useRouter();
 
   // 1. DATOS DEL CLIENTE Y PROYECTO
@@ -35,11 +44,11 @@ export default function NuevoPresupuestoPage() {
   const [metrosTapacanto, setMetrosTapacanto] = useState(0);
   const [tieneCajones, setTieneCajones] = useState(false);
 
-  // 3. LOGÍSTICA CAMIONETA (Chiloé / Barraca / Cliente)
+  // 3. LOGÍSTICA CAMIONETA
   const [kmBarraca, setKmBarraca] = useState(25);
   const [viajesBarraca, setViajesBarraca] = useState(1);
   const [kmCliente, setKmCliente] = useState(15);
-  const [tipoAcceso, setTipoAcceso] = useState("normal"); // normal | departamento_ascensor | escaleras
+  const [tipoAcceso, setTipoAcceso] = useState("normal");
 
   // CANDADO DE SEGURIDAD
   useEffect(() => {
@@ -54,6 +63,44 @@ export default function NuevoPresupuestoPage() {
     return () => unsub();
   }, [router]);
 
+  // CARGAR CARTERA DE CLIENTES PARA EL SELECTOR
+  useEffect(() => {
+    if (!user) return;
+    const q = query(collection(db, "clientes"), orderBy("nombre", "asc"));
+    const unsub = onSnapshot(q, (snapshot) => {
+      const lista = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      setClientesLista(lista);
+
+      // Si venimos desde "+ Cotizar" en la página de clientes, preseleccionarlo
+      const params = new URLSearchParams(window.location.search);
+      const preId = params.get("clienteId");
+      if (preId) {
+        const encontrado = lista.find((c: any) => c.id === preId);
+        if (encontrado) {
+          aplicarDatosCliente(encontrado);
+        }
+      }
+    });
+    return () => unsub();
+  }, [user]);
+
+  const aplicarDatosCliente = (c: any) => {
+    setClienteSeleccionadoId(c.id);
+    setCliente(c.nombre || "");
+    setTelefono(c.telefono || "569");
+    if (c.km_aprox !== undefined) {
+      setKmCliente(Number(c.km_aprox));
+    }
+  };
+
+  const handleSeleccionarCliente = (idSeleccionado: string) => {
+    setClienteSeleccionadoId(idSeleccionado);
+    if (!idSeleccionado) return;
+    const encontrado = clientesLista.find((c) => c.id === idSeleccionado);
+    if (encontrado) {
+      aplicarDatosCliente(encontrado);
+    }
+  };
   // AGREGAR / QUITAR MATERIAL
   const agregarMaterial = () => {
     if (!matDesc.trim() || Number(matCosto) <= 0) return;
@@ -171,6 +218,7 @@ export default function NuevoPresupuestoPage() {
           <Link href="/dashboard" className="text-white hover:text-amber-400">
             📊 Panel General
           </Link>
+          <Link href="/clientes" className="text-white hover:text-amber-400">👥 Clientes</Link>
           <Link href="/gastos" className="text-amber-400 hover:text-amber-300 font-bold">
             💸 Libro Gastos
           </Link>
@@ -196,6 +244,25 @@ export default function NuevoPresupuestoPage() {
               <h2 className="text-sm font-bold text-slate-800 uppercase border-b border-slate-100 pb-2 mb-4">
                 1. Datos del Cliente y Proyecto
               </h2>
+                            {/* SELECTOR RÁPIDO DE CARTERA DE CLIENTES */}
+              <div className="mb-4 bg-amber-50/60 border border-amber-200 p-3 rounded-lg">
+                <label className="block text-xs font-bold text-amber-900 mb-1">
+                  👥 Cargar Cliente Guardado (Opcional):
+                </label>
+                <select
+                  value={clienteSeleccionadoId}
+                  onChange={(e) => handleSeleccionarCliente(e.target.value)}
+                  className="w-full p-2 border border-amber-300 rounded-md text-sm bg-white"
+                >
+                  <option value="">-- Escribir cliente nuevo manualmente --</option>
+                  {clientesLista.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nombre} ({c.sector} - {c.km_aprox} km)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-600 mb-1">

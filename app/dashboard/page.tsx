@@ -88,9 +88,11 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-sm font-medium mt-2 sm:mt-0">
+
           <Link href="/dashboard" className="text-white hover:text-amber-400">
             📊 Panel General
           </Link>
+          <Link href="/clientes" className="text-white hover:text-amber-400">👥 Clientes</Link>
           <Link href="/gastos" className="text-amber-400 hover:text-amber-300 font-bold">
             💸 Libro Gastos
           </Link>

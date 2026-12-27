@@ -140,6 +140,7 @@ export default function GastosPage() {
           <Link href="/dashboard" className="text-white hover:text-amber-400">
             📊 Panel General
           </Link>
+          <Link href="/clientes" className="text-white hover:text-amber-400">👥 Clientes</Link>
           <Link href="/gastos" className="text-amber-400 font-bold">
             💸 Libro Gastos
           </Link>
