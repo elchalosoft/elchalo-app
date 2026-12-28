@@ -53,6 +53,7 @@ export default function EditarPresupuestoPage() {
   const [viajesBarraca, setViajesBarraca] = useState(1);
   const [kmCliente, setKmCliente] = useState(15);
   const [tipoAcceso, setTipoAcceso] = useState("normal");
+  const [folio, setFolio] = useState<number | null>(null);
 
   // 1. SEGURIDAD Y LECTURA DE ID DESDE URL (/presupuestos/[id]/editar)
   useEffect(() => {
@@ -93,6 +94,7 @@ export default function EditarPresupuestoPage() {
         setKmCliente(Number(d.log_km_cliente) || 0);
         setTipoAcceso(d.log_tipo_acceso || "normal");
         setArchivo3d(d.archivo_3d || "");
+        setFolio(d.folio || null);
       } else {
         alert("Presupuesto no encontrado.");
         router.push("/dashboard");
@@ -212,7 +214,7 @@ export default function EditarPresupuestoPage() {
       <main className="max-w-7xl mx-auto p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h1 className="text-xl font-bold text-slate-800">
-            ✏️ Editar Presupuesto #{id.slice(0, 6).toUpperCase()}
+✏️ Editar Presupuesto #{folio ? String(folio).padStart(3, "0") : id.slice(0, 6).toUpperCase()}
           </h1>
           <Link
             href={`/presupuestos/${id}`}

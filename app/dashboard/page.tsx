@@ -200,7 +200,13 @@ export default function DashboardPage() {
                   <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="p-3 text-xs text-slate-500">{p.fecha_emision}</td>
                     <td className="p-3 font-medium">{p.cliente}</td>
-                    <td className="p-3">{p.nombre_proyecto}</td>
+                   <td className="p-3">
+  <span className="font-bold text-amber-600 mr-2">
+    #{p.folio ? String(p.folio).padStart(3, "0") : "---"}
+  </span>
+  {p.nombre_proyecto}
+</td>
+
                     <td className="p-3">
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
                         {p.estado_obra || "Cotizado"}

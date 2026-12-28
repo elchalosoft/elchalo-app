@@ -1,0 +1,290 @@
+[
+{"type":"header","version":"5.2.1","comment":"Export to JSON plugin for PHPMyAdmin"},
+{"type":"database","name":"pyme_system"},
+{"type":"table","name":"catalogo_materiales","database":"pyme_system","data":
+[
+{"id":"1","nombre":"Resina Epóxica 413","precio_base":"18900.00"},
+{"id":"2","nombre":"Parafina","precio_base":"1137.00"},
+{"id":"3","nombre":"Perfil 50x20","precio_base":"15790.00"},
+{"id":"4","nombre":"1x4 cepillado","precio_base":"2990.00"},
+{"id":"5","nombre":"1x5 cepillado","precio_base":"4690.00"},
+{"id":"6","nombre":"Mesón de pino oregón","precio_base":"300000.00"},
+{"id":"7","nombre":"Vitrificante Chilcorrofin","precio_base":"53290.00"},
+{"id":"8","nombre":"1x2 cepillado","precio_base":"1790.00"},
+{"id":"9","nombre":"1x3 cepillado","precio_base":"2390.00"},
+{"id":"10","nombre":"1x6 cepillado","precio_base":"5690.00"},
+{"id":"11","nombre":"2x2 cepillado","precio_base":"2890.00"},
+{"id":"12","nombre":"Terciado Estructural 9mm","precio_base":"17990.00"},
+{"id":"13","nombre":"Picaporte (pack de 2)","precio_base":"4990.00"},
+{"id":"14","nombre":"Ruedas de poliuretano con freno (pack de 4)","precio_base":"5990.00"},
+{"id":"15","nombre":"Perno Parafuso (Pack de 4)","precio_base":"1390.00"},
+{"id":"18","nombre":"1x8 cepillado","precio_base":"8490.00"},
+{"id":"19","nombre":"Melamina blanca 18mm","precio_base":"44990.00"},
+{"id":"22","nombre":"MDF 3mm","precio_base":"17990.00"},
+{"id":"28","nombre":"Tira Led 2835 220V 10 metros","precio_base":"14990.00"},
+{"id":"29","nombre":"perfil aluminio para tira led con difusor","precio_base":"18990.00"},
+{"id":"31","nombre":"Cable 25m cordón 2x1,5 16 AWG","precio_base":"17999.00"},
+{"id":"32","nombre":"Set conectores WAGO 3 vías","precio_base":"12990.00"},
+{"id":"33","nombre":"Ganchos perchero de pared","precio_base":"20215.00"},
+{"id":"34","nombre":"Vitrificante Chilcorrofin 65 mate","precio_base":"64990.00"},
+{"id":"36","nombre":"Tablón de alerce","precio_base":"20000.00"},
+{"id":"37","nombre":"Grabado láser","precio_base":"2500.00"},
+{"id":"41","nombre":"Vaselina","precio_base":"500.00"},
+{"id":"42","nombre":"Cola fría y tornillos","precio_base":"3000.00"},
+{"id":"43","nombre":"Terciado Estructural 15mm","precio_base":"24190.00"},
+{"id":"45","nombre":"Tiradores acero inox 20cm","precio_base":"6290.00"},
+{"id":"47","nombre":"Bisagras recta 35mm cierre suave","precio_base":"10378.00"}
+]
+}
+,{"type":"table","name":"clientes","database":"pyme_system","data":
+[
+{"id":"1","nombre":"Marco Mayorga","telefono":"950059470","email":"mmayorga@idemar.cl"},
+{"id":"2","nombre":"Karina Pillampel","telefono":"977444027","email":"kpillampel@idemar.cl"},
+{"id":"3","nombre":"Marcela Torres","telefono":"988388414","email":""},
+{"id":"4","nombre":"Alex Arancibia","telefono":"966950247","email":""},
+{"id":"6","nombre":"Jaco","telefono":"972133304","email":""},
+{"id":"7","nombre":"Pili","telefono":"9 7252 7380","email":null},
+{"id":"8","nombre":"Restaurante \"Al estilo chef Marce\"","telefono":"959153149","email":null},
+{"id":"9","nombre":"Raúl Escobar","telefono":"+56979056165","email":null},
+{"id":"10","nombre":"Instituto del Mar \"Capitán Williams\"","telefono":"652671239","email":null},
+{"id":"11","nombre":"Ángel","telefono":"+56984243670","email":null},
+{"id":"12","nombre":"Yoselyn Fulgeri","telefono":"+56956429594","email":null}
+]
+}
+,{"type":"table","name":"empresa_config","database":"pyme_system","data":
+[
+{"id":"1","nombre":"ELCHALO MUEBLES SPA","giro":"Muebles de madera y otros materiales","email":"elchalomuebles@gmail.com","telefono":"+569 9733 8475","direccion":"Los Mañíos 498","banco":"Banco Chile","tipo_cuenta":"Cuenta Vista","numero_cuenta":"00-025-57252-31","rut_cuenta":"78.182.588-3","titular_cuenta":"Gonzalo Bermúdez"}
+]
+}
+,{"type":"table","name":"herramientas","database":"pyme_system","data":
+[
+{"id":"1","nombre":"Sierra Circular","marca_modelo":"Black&Decker","dias_alerta":"15","proximo_afilado_mantencion":"2026-10-03","estado":"operativo","fecha_registro":"2026-08-18 00:33:01","categoria_id":"5"},
+{"id":"2","nombre":"Sierra Circular (Inalámbrica)","marca_modelo":"Bauker","dias_alerta":"30","proximo_afilado_mantencion":"2026-09-05","estado":"operativo","fecha_registro":"2026-08-18 00:33:01","categoria_id":"5"},
+{"id":"3","nombre":"Sierra Circular de inmersión","marca_modelo":"Einhell","dias_alerta":"45","proximo_afilado_mantencion":"2026-12-12","estado":"operativo","fecha_registro":"2026-08-18 00:33:01","categoria_id":"5"},
+{"id":"4","nombre":"Sierra de Banco","marca_modelo":"Stanley","dias_alerta":"30","proximo_afilado_mantencion":"2026-08-29","estado":"operativo","fecha_registro":"2026-08-18 00:33:44","categoria_id":"5"},
+{"id":"5","nombre":"Fresadora de palma","marca_modelo":"Dong Cheng (Antigua)","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:31:04","categoria_id":"2"},
+{"id":"6","nombre":"Fresadora de palma","marca_modelo":"Dong Cheng (Nueva)","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:31:31","categoria_id":"2"},
+{"id":"7","nombre":"Fresadora de palma","marca_modelo":"Bauker (sin acrílico)","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:32:06","categoria_id":"2"},
+{"id":"8","nombre":"Fresadora","marca_modelo":"Ingco","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:32:37","categoria_id":"2"},
+{"id":"9","nombre":"Taladro inalámbrico","marca_modelo":"Bauker 12V (verde)","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:33:16","categoria_id":"4"},
+{"id":"10","nombre":"Taladro inalámbrico","marca_modelo":"Bauker 12V (negro)","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:33:30","categoria_id":"4"},
+{"id":"11","nombre":"Taladro inalámbrico","marca_modelo":"Bauker 12V (negro)","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:33:54","categoria_id":"4"},
+{"id":"12","nombre":"Taladro inalámbrico","marca_modelo":"Bauker 24V","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:35:00","categoria_id":"4"},
+{"id":"13","nombre":"Taladro Eléctrico","marca_modelo":"Bauker","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:35:23","categoria_id":"4"},
+{"id":"14","nombre":"Sierra Caladora","marca_modelo":"Bauker Inalámbrica","dias_alerta":"30","proximo_afilado_mantencion":null,"estado":"operativo","fecha_registro":"2026-08-30 22:38:47","categoria_id":"5"}
+]
+}
+,{"type":"table","name":"herramientas_categorias","database":"pyme_system","data":
+[
+{"id":"5","nombre_categoria":"Sierras"},
+{"id":"2","nombre_categoria":"🌀 Fresadoras"},
+{"id":"1","nombre_categoria":"🪚 Hojas de Sierra \/ Discos"},
+{"id":"3","nombre_categoria":"📐 Instrumentos de Medición"},
+{"id":"4","nombre_categoria":"🔩 Taladros"},
+{"id":"6","nombre_categoria":"🗜️ Prensas"}
+]
+}
+,{"type":"table","name":"ordenes","database":"pyme_system","data":
+[
+{"id":"1","cliente_id":"1","tipo":"pedido","estado":"pendiente","fecha_entrega":"2026-08-19 18:00:00","total_costo":"76330.00","total_venta":"284097.63","archivo_3d":"uploads\/diseno_3d_1787025285_6a83d7857e298.glb","dias_trabajo":"2","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Mesa de Centro Rústica","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"0","metodo_pago":null},
+{"id":"2","cliente_id":"1","tipo":"pedido","estado":"pendiente","fecha_entrega":"2026-08-19 18:00:00","total_costo":"140382.50","total_venta":"265671.22","archivo_3d":"uploads\/diseno_3d_1787025231_6a83d74f6d084.glb","dias_trabajo":"1","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Bar","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"0","metodo_pago":null},
+{"id":"3","cliente_id":"2","tipo":"pedido","estado":"completado","fecha_entrega":"2026-09-01 19:00:00","total_costo":"78473.56","total_venta":"287286.17","archivo_3d":"uploads\/diseno_3d_1787025191_6a83d72731685.glb","dias_trabajo":"3","fecha_archivado":null,"abono":"300000.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Cuna","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"300000","metodo_pago":"deposito_transferencia"},
+{"id":"4","cliente_id":"3","tipo":"pedido","estado":"completado","fecha_entrega":"2026-09-15 18:00:00","total_costo":"68949.82","total_venta":"159415.11","archivo_3d":"uploads\/diseno_3d_1787025159_6a83d70779a7d.glb","dias_trabajo":"1","fecha_archivado":null,"abono":"160000.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Librero","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"160000","metodo_pago":"deposito_transferencia"},
+{"id":"5","cliente_id":"4","tipo":"pedido","estado":"completado","fecha_entrega":"2026-08-16 19:00:00","total_costo":"5690.00","total_venta":"179020.63","archivo_3d":"uploads\/diseno_3d_1787025095_6a83d6c795212.glb","dias_trabajo":"3","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Galvanos","log_viajes_barraca":"1","log_km_cliente":"10.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"198000","metodo_pago":null},
+{"id":"17","cliente_id":"7","tipo":"presupuesto","estado":"pendiente","fecha_entrega":null,"total_costo":"28522.64","total_venta":"99279.68","archivo_3d":"uploads\/diseno_3d_1788140443_6a94db9b009ff.glb","dias_trabajo":"1","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Repisa","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"100000","metodo_pago":null},
+{"id":"18","cliente_id":"8","tipo":"presupuesto","estado":"pendiente","fecha_entrega":null,"total_costo":"40074.95","total_venta":"116463.74","archivo_3d":"uploads\/diseno_3d_1789432333_6aa8920de274a.glb","dias_trabajo":"1","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Iluminación Cava \"Chef Marce\"","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"160000","metodo_pago":null},
+{"id":"19","cliente_id":"9","tipo":"pedido","estado":"completado","fecha_entrega":null,"total_costo":"0.00","total_venta":"0.00","archivo_3d":"uploads\/diseno_3d_1792860196_6adce02421952.glb","dias_trabajo":"2","fecha_archivado":null,"abono":"260000.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Banca y perchero","log_viajes_barraca":"2","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"38.00","precio_venta_manual":"260000","metodo_pago":"deposito_transferencia"},
+{"id":"20","cliente_id":"10","tipo":"pedido","estado":"completado","fecha_entrega":null,"total_costo":"0.00","total_venta":"0.00","archivo_3d":"uploads\/diseno_3d_1793219974_6ae25d8645929.glb","dias_trabajo":"2","fecha_archivado":null,"abono":"178500.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"15 Galvanos II Feria de la Educación Superior","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"178500","metodo_pago":"deposito_transferencia"},
+{"id":"21","cliente_id":"11","tipo":"pedido","estado":"pendiente","fecha_entrega":null,"total_costo":"33595.56","total_venta":"106825.65","archivo_3d":"uploads\/diseno_3d_1794966466_6afd03c23a718.glb","dias_trabajo":"1","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Mueble de cocina","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"180000","metodo_pago":null},
+{"id":"22","cliente_id":"12","tipo":"presupuesto","estado":"pendiente","fecha_entrega":null,"total_costo":"0.00","total_venta":"0.00","archivo_3d":null,"dias_trabajo":"1","fecha_archivado":null,"abono":"0.00","total_tapacanto_metros":"0.00","configuracion_cajones_texto":null,"nombre_proyecto":"Mesa de arrimo","log_viajes_barraca":"1","log_km_cliente":"0.00","log_tipo_acceso":"primer_piso","log_km_barraca":"25.00","precio_venta_manual":"0","metodo_pago":null}
+]
+}
+,{"type":"table","name":"orden_materiales","database":"pyme_system","data":
+[
+{"id":"1","orden_id":"1","descripcion":"Resina Epóxica 413","costo":"37800.00","cantidad":"2","precio_unitario":"18900.00","uso_porcentaje":"100.00"},
+{"id":"2","orden_id":"1","descripcion":"Parafina","costo":"22740.00","cantidad":"20","precio_unitario":"1137.00","uso_porcentaje":"100.00"},
+{"id":"3","orden_id":"1","descripcion":"Perfil 50x20","costo":"15790.00","cantidad":"1","precio_unitario":"15790.00","uso_porcentaje":"100.00"},
+{"id":"4","orden_id":"2","descripcion":"1x4 cepillado","costo":"23920.00","cantidad":"8","precio_unitario":"2990.00","uso_porcentaje":"100.00"},
+{"id":"5","orden_id":"2","descripcion":"1x5 cepillado","costo":"28140.00","cantidad":"6","precio_unitario":"4690.00","uso_porcentaje":"100.00"},
+{"id":"6","orden_id":"2","descripcion":"Mesón de pino oregón","costo":"75000.00","cantidad":"1","precio_unitario":"300000.00","uso_porcentaje":"25.00"},
+{"id":"7","orden_id":"2","descripcion":"Vitrificante Chilcorrofin","costo":"13322.50","cantidad":"1","precio_unitario":"53290.00","uso_porcentaje":"25.00"},
+{"id":"8","orden_id":"3","descripcion":"1x2 cepillado","costo":"11130.00","cantidad":"7","precio_unitario":"1590.00","uso_porcentaje":"100.00"},
+{"id":"9","orden_id":"3","descripcion":"1x3 cepillado","costo":"2390.00","cantidad":"1","precio_unitario":"2390.00","uso_porcentaje":"100.00"},
+{"id":"10","orden_id":"3","descripcion":"1x6 cepillado","costo":"5690.00","cantidad":"1","precio_unitario":"5690.00","uso_porcentaje":"100.00"},
+{"id":"11","orden_id":"3","descripcion":"2x2 cepillado","costo":"14450.00","cantidad":"5","precio_unitario":"2890.00","uso_porcentaje":"100.00"},
+{"id":"12","orden_id":"3","descripcion":"Terciado Estructural 9mm (N°1) - Uso real: 32%","costo":"5675.53","cantidad":"1","precio_unitario":"17990.00","uso_porcentaje":"31.55"},
+{"id":"13","orden_id":"3","descripcion":"Terciado Estructural 9mm (N°2) - Uso real: 32%","costo":"5675.53","cantidad":"1","precio_unitario":"17990.00","uso_porcentaje":"31.55"},
+{"id":"14","orden_id":"3","descripcion":"Picaporte (pack de 2)","costo":"9980.00","cantidad":"2","precio_unitario":"4990.00","uso_porcentaje":"100.00"},
+{"id":"15","orden_id":"3","descripcion":"Ruedas de poliuretano con freno (pack de 4)","costo":"5990.00","cantidad":"1","precio_unitario":"5990.00","uso_porcentaje":"100.00"},
+{"id":"16","orden_id":"3","descripcion":"Perno Parafuso (Pack de 4)","costo":"4170.00","cantidad":"3","precio_unitario":"1390.00","uso_porcentaje":"100.00"},
+{"id":"17","orden_id":"3","descripcion":"Vitrificante Chilcorrofin","costo":"13322.50","cantidad":"1","precio_unitario":"53290.00","uso_porcentaje":"25.00"},
+{"id":"18","orden_id":"4","descripcion":"1x6 cepillado","costo":"34140.00","cantidad":"6","precio_unitario":"5690.00","uso_porcentaje":"100.00"},
+{"id":"19","orden_id":"4","descripcion":"1x8 cepillado","costo":"8490.00","cantidad":"1","precio_unitario":"8490.00","uso_porcentaje":"100.00"},
+{"id":"20","orden_id":"4","descripcion":"Melamina blanca 18mm (N°1) - Uso real: 29%","costo":"12997.32","cantidad":"1","precio_unitario":"44990.00","uso_porcentaje":"28.89"},
+{"id":"21","orden_id":"4","descripcion":"Vitrificante Chilcorrofin","costo":"13322.50","cantidad":"1","precio_unitario":"53290.00","uso_porcentaje":"25.00"},
+{"id":"22","orden_id":"5","descripcion":"1x6 cepillado","costo":"5690.00","cantidad":"1","precio_unitario":"5690.00","uso_porcentaje":"100.00"},
+{"id":"26","orden_id":"17","descripcion":"1x3 cepillado (N°1) - Uso real: 95% [Cobrado 100% por norma de merma]","costo":"2390.00","cantidad":"1","precio_unitario":"2390.00","uso_porcentaje":"100.00"},
+{"id":"27","orden_id":"17","descripcion":"1x3 cepillado (N°2) - Uso real: 95% [Cobrado 100% por norma de merma]","costo":"2390.00","cantidad":"1","precio_unitario":"2390.00","uso_porcentaje":"100.00"},
+{"id":"28","orden_id":"17","descripcion":"1x3 cepillado (N°3) - Uso real: 95% [Cobrado 100% por norma de merma]","costo":"2390.00","cantidad":"1","precio_unitario":"2390.00","uso_porcentaje":"100.00"},
+{"id":"29","orden_id":"17","descripcion":"1x3 cepillado (N°4) - Uso real: 26%","costo":"616.17","cantidad":"1","precio_unitario":"2390.00","uso_porcentaje":"25.78"},
+{"id":"30","orden_id":"17","descripcion":"1x4 cepillado (N°1) - Uso real: 84% [Cobrado 100% por norma de merma]","costo":"2990.00","cantidad":"1","precio_unitario":"2990.00","uso_porcentaje":"100.00"},
+{"id":"31","orden_id":"17","descripcion":"1x4 cepillado (N°2) - Uso real: 79%","costo":"2373.31","cantidad":"1","precio_unitario":"2990.00","uso_porcentaje":"79.38"},
+{"id":"32","orden_id":"17","descripcion":"1x4 cepillado (N°3) - Uso real: 77%","costo":"2298.56","cantidad":"1","precio_unitario":"2990.00","uso_porcentaje":"76.88"},
+{"id":"33","orden_id":"17","descripcion":"1x8 cepillado (N°1) - Uso real: 81% [Cobrado 100% por norma de merma]","costo":"8490.00","cantidad":"1","precio_unitario":"8490.00","uso_porcentaje":"100.00"},
+{"id":"34","orden_id":"17","descripcion":"1x8 cepillado (N°2) - Uso real: 54%","costo":"4584.60","cantidad":"1","precio_unitario":"8490.00","uso_porcentaje":"54.00"},
+{"id":"35","orden_id":"18","descripcion":"Tira Led 2835 220V 10 metros","costo":"14990.00","cantidad":"1","precio_unitario":"14990.00","uso_porcentaje":"100.00"},
+{"id":"36","orden_id":"18","descripcion":"perfil aluminio para tira led con difusor","costo":"18990.00","cantidad":"1","precio_unitario":"18990.00","uso_porcentaje":"100.00"},
+{"id":"37","orden_id":"18","descripcion":"1x2 cepillado (N°1) - Uso real: 93% [Cobrado 100% por norma de merma]","costo":"1790.00","cantidad":"1","precio_unitario":"1790.00","uso_porcentaje":"100.00"},
+{"id":"38","orden_id":"18","descripcion":"1x2 cepillado (N°2) - Uso real: 99% [Cobrado 100% por norma de merma]","costo":"1790.00","cantidad":"1","precio_unitario":"1790.00","uso_porcentaje":"100.00"},
+{"id":"39","orden_id":"18","descripcion":"1x2 cepillado (N°3) - Uso real: 97% [Cobrado 100% por norma de merma]","costo":"1790.00","cantidad":"1","precio_unitario":"1790.00","uso_porcentaje":"100.00"},
+{"id":"40","orden_id":"18","descripcion":"1x2 cepillado (N°4) - Uso real: 41%","costo":"724.95","cantidad":"1","precio_unitario":"1790.00","uso_porcentaje":"40.50"},
+{"id":"41","orden_id":"18","descripcion":"Cable 25m cordón 2x1,5 16 AWG","costo":"17999.00","cantidad":"1","precio_unitario":"17999.00","uso_porcentaje":"100.00"},
+{"id":"42","orden_id":"18","descripcion":"Set conectores WAGO 3 vías","costo":"6495.00","cantidad":"1","precio_unitario":"12990.00","uso_porcentaje":"50.00"},
+{"id":"43","orden_id":"19","descripcion":"Ganchos perchero de pared","costo":"20215.00","cantidad":"1","precio_unitario":"20215.00","uso_porcentaje":"100.00"},
+{"id":"44","orden_id":"19","descripcion":"Vitrificante Chilcorrofin 65 mate","costo":"64990.00","cantidad":"1","precio_unitario":"64990.00","uso_porcentaje":"100.00"},
+{"id":"46","orden_id":"20","descripcion":"Tablón de alerce","costo":"20000.00","cantidad":"1","precio_unitario":"20000.00","uso_porcentaje":"100.00"},
+{"id":"48","orden_id":"20","descripcion":"1x5 cepillado","costo":"9380.00","cantidad":"2","precio_unitario":"4690.00","uso_porcentaje":"100.00"},
+{"id":"50","orden_id":"20","descripcion":"Grabado láser","costo":"37500.00","cantidad":"15","precio_unitario":"2500.00","uso_porcentaje":"100.00"},
+{"id":"51","orden_id":"20","descripcion":"Vaselina","costo":"7500.00","cantidad":"15","precio_unitario":"500.00","uso_porcentaje":"100.00"},
+{"id":"52","orden_id":"20","descripcion":"Cola fría y tornillos","costo":"3000.00","cantidad":"1","precio_unitario":"3000.00","uso_porcentaje":"100.00"},
+{"id":"56","orden_id":"21","descripcion":"Terciado Estructural 15mm","costo":"48380.00","cantidad":"2","precio_unitario":"24190.00","uso_porcentaje":"100.00"},
+{"id":"57","orden_id":"21","descripcion":"Tiradores acero inox 20cm","costo":"6290.00","cantidad":"1","precio_unitario":"6290.00","uso_porcentaje":"100.00"},
+{"id":"58","orden_id":"21","descripcion":"MDF 3mm","costo":"17990.00","cantidad":"1","precio_unitario":"17990.00","uso_porcentaje":"100.00"},
+{"id":"59","orden_id":"21","descripcion":"Bisagras recta 35mm cierre suave","costo":"10378.00","cantidad":"1","precio_unitario":"10378.00","uso_porcentaje":"100.00"}
+]
+}
+,{"type":"table","name":"orden_piezas","database":"pyme_system","data":
+[
+
+]
+}
+,{"type":"table","name":"pedido_checklist","database":"pyme_system","data":
+[
+
+]
+}
+,{"type":"table","name":"pedido_fotos","database":"pyme_system","data":
+[
+
+]
+}
+,{"type":"table","name":"pedido_historial","database":"pyme_system","data":
+[
+{"id":"1","orden_id":"1","evento":"📦 Se añadió el insumo: Resina Epóxica 413 (Cant: 2 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 14:50:33"},
+{"id":"2","orden_id":"1","evento":"📦 Se añadió el insumo: Parafina (Cant: 20 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 14:51:28"},
+{"id":"3","orden_id":"1","evento":"📦 Se añadió el insumo: Perfil 50x20 (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 14:56:16"},
+{"id":"4","orden_id":"1","evento":"📅 Se actualizaron los días de trabajo estimados a: 3 jornadas.","fecha_registro":"2026-08-15 14:56:40"},
+{"id":"5","orden_id":"2","evento":"📦 Se añadió el insumo: 1x4 cepillado (Cant: 8 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 14:59:13"},
+{"id":"6","orden_id":"2","evento":"📦 Se añadió el insumo: 1x5 cepillado (Cant: 6 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:00:07"},
+{"id":"7","orden_id":"2","evento":"📦 Se añadió el insumo: Mesón de pino oregón (Cant: 1 u. \/ Uso: 25%).","fecha_registro":"2026-08-15 15:00:45"},
+{"id":"8","orden_id":"2","evento":"📦 Se añadió el insumo: Vitrificante Chilcorrofin (Cant: 1 u. \/ Uso: 25%).","fecha_registro":"2026-08-15 15:01:44"},
+{"id":"9","orden_id":"3","evento":"📦 Se añadió el insumo: 1x2 cepillado (Cant: 7 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:07:42"},
+{"id":"10","orden_id":"3","evento":"📦 Se añadió el insumo: 1x3 cepillado (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:08:20"},
+{"id":"11","orden_id":"3","evento":"📦 Se añadió el insumo: 1x6 cepillado (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:09:12"},
+{"id":"12","orden_id":"3","evento":"📦 Se añadió el insumo: 2x2 cepillado (Cant: 5 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:09:54"},
+{"id":"13","orden_id":"3","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 2 u. de Terciado Estructural 9mm).","fecha_registro":"2026-08-15 15:37:06"},
+{"id":"14","orden_id":"3","evento":"📦 Se añadió el insumo: Picaporte (pack de 2) (Cant: 2 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:40:20"},
+{"id":"15","orden_id":"3","evento":"📦 Se añadió el insumo: Ruedas de poliuretano con freno (pack de 4) (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:41:26"},
+{"id":"16","orden_id":"3","evento":"📦 Se añadió el insumo: Perno Parafuso (Pack de 4) (Cant: 3 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:42:48"},
+{"id":"17","orden_id":"3","evento":"📦 Se añadió el insumo: Vitrificante Chilcorrofin (Cant: 1 u. \/ Uso: 25%).","fecha_registro":"2026-08-15 15:43:09"},
+{"id":"18","orden_id":"3","evento":"📅 Se actualizaron los días de trabajo estimados a: 3 jornadas.","fecha_registro":"2026-08-15 15:43:25"},
+{"id":"19","orden_id":"4","evento":"📦 Se añadió el insumo: 1x6 cepillado (Cant: 6 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:46:11"},
+{"id":"20","orden_id":"4","evento":"📦 Se añadió el insumo: 1x8 cepillado (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 15:47:01"},
+{"id":"21","orden_id":"4","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 1 u. de Melamina blanca 18mm).","fecha_registro":"2026-08-15 15:51:14"},
+{"id":"22","orden_id":"4","evento":"📦 Se añadió el insumo: Vitrificante Chilcorrofin (Cant: 1 u. \/ Uso: 25%).","fecha_registro":"2026-08-15 15:51:48"},
+{"id":"23","orden_id":"3","evento":"💰 Modificación de Caja: Se registró un abono por $100.000 CLP.","fecha_registro":"2026-08-15 15:52:35"},
+{"id":"24","orden_id":"5","evento":"📦 Se añadió el insumo: 1x6 cepillado (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-08-15 16:27:19"},
+{"id":"25","orden_id":"5","evento":"📅 Se actualizaron los días de trabajo estimados a: 2 jornadas.","fecha_registro":"2026-08-15 16:27:44"},
+{"id":"26","orden_id":"5","evento":"📅 Se actualizaron los días de trabajo estimados a: 3 jornadas.","fecha_registro":"2026-08-15 16:27:57"},
+{"id":"27","orden_id":"5","evento":"📝 Se agregó una tarea al checklist: [Dimensionado] Cortar las tablas y cepillarlas","fecha_registro":"2026-08-15 17:19:54"},
+{"id":"28","orden_id":"5","evento":"📝 Se agregó una tarea al checklist: [Canteado] Canteado para ensamble","fecha_registro":"2026-08-15 17:20:10"},
+{"id":"29","orden_id":"5","evento":"✅ Checklist: Se completó la tarea de [Dimensionado].","fecha_registro":"2026-08-15 17:20:13"},
+{"id":"30","orden_id":"5","evento":"✏️ Se cambió el nombre del proyecto a: Galvanos","fecha_registro":"2026-08-15 23:57:04"},
+{"id":"31","orden_id":"2","evento":"✏️ Se cambió el nombre del proyecto a: Bar","fecha_registro":"2026-08-15 23:57:56"},
+{"id":"32","orden_id":"3","evento":"✏️ Se cambió el nombre del proyecto a: Cuna","fecha_registro":"2026-08-15 23:58:10"},
+{"id":"33","orden_id":"4","evento":"✏️ Se cambió el nombre del proyecto a: Librero","fecha_registro":"2026-08-15 23:58:25"},
+{"id":"34","orden_id":"4","evento":"🪚 Optimizador: Se retiró y utilizó el retazo [Terciado Estructural 15mm (1220x1000mm)] desde la bodega para esta fabricación.","fecha_registro":"2026-08-16 23:19:08"},
+{"id":"46","orden_id":"5","evento":"📐 Sistema: Se reemplazó\/actualizó con éxito el archivo de modelado .GLB desde la Ficha Técnica.","fecha_registro":"2026-08-17 23:51:35"},
+{"id":"47","orden_id":"4","evento":"📐 Sistema: Se reemplazó\/actualizó con éxito el archivo de modelado .GLB desde la Ficha Técnica.","fecha_registro":"2026-08-17 23:52:39"},
+{"id":"48","orden_id":"3","evento":"📐 Sistema: Se reemplazó\/actualizó con éxito el archivo de modelado .GLB desde la Ficha Técnica.","fecha_registro":"2026-08-17 23:53:11"},
+{"id":"49","orden_id":"2","evento":"📐 Sistema: Se reemplazó\/actualizó con éxito el archivo de modelado .GLB desde la Ficha Técnica.","fecha_registro":"2026-08-17 23:53:51"},
+{"id":"50","orden_id":"1","evento":"📐 Sistema: Se reemplazó\/actualizó con éxito el archivo de modelado .GLB desde la Ficha Técnica.","fecha_registro":"2026-08-17 23:54:45"},
+{"id":"51","orden_id":"1","evento":"📅 Se actualizaron los días de trabajo estimados a: 2 jornadas.","fecha_registro":"2026-08-29 01:59:30"},
+{"id":"52","orden_id":"17","evento":"📐 Sistema: Se cargó y vinculó con éxito el archivo de modelado tridimensional .GLB para inspección VR.","fecha_registro":"2026-08-30 20:56:39"},
+{"id":"53","orden_id":"17","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 4 u. de 1x3 cepillado).","fecha_registro":"2026-08-30 21:28:26"},
+{"id":"54","orden_id":"17","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 3 u. de 1x4 cepillado).","fecha_registro":"2026-08-30 21:36:23"},
+{"id":"55","orden_id":"17","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 2 u. de 1x8 cepillado).","fecha_registro":"2026-08-30 21:37:29"},
+{"id":"56","orden_id":"17","evento":"📐 Sistema: Se reemplazó\/actualizó con éxito el archivo de modelado .GLB desde la Ficha Técnica.","fecha_registro":"2026-08-30 21:40:43"},
+{"id":"57","orden_id":"18","evento":"📐 Sistema: Se cargó y vinculó con éxito el archivo de modelado tridimensional .GLB para inspección VR.","fecha_registro":"2026-09-14 21:32:13"},
+{"id":"58","orden_id":"18","evento":"📦 Se añadió el insumo: Tira Led 2835 220V 10 metros (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-09-14 21:46:52"},
+{"id":"59","orden_id":"18","evento":"📦 Se añadió el insumo: perfil aluminio para tira led con difusor (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-09-14 21:47:26"},
+{"id":"60","orden_id":"18","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 4 u. de 1x2 cepillado).","fecha_registro":"2026-09-14 21:52:44"},
+{"id":"61","orden_id":"18","evento":"📦 Se añadió el insumo: Cable 25m cordón 2x1,5 16 AWG (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-09-14 22:29:55"},
+{"id":"62","orden_id":"18","evento":"📦 Se añadió el insumo: Set conectores WAGO 3 vías (Cant: 1 u. \/ Uso: 50%).","fecha_registro":"2026-09-19 13:24:10"},
+{"id":"63","orden_id":"3","evento":"✅ Cierre: Proyecto terminado, despachado y pagado al 100% vía [DEPOSITO_TRANSFERENCIA].","fecha_registro":"2026-09-29 08:25:57"},
+{"id":"64","orden_id":"19","evento":"📐 Sistema: Se cargó y vinculó con éxito el archivo de modelado tridimensional .GLB para inspección VR.","fecha_registro":"2026-10-24 13:43:16"},
+{"id":"65","orden_id":"19","evento":"📦 Se añadió el insumo: Ganchos perchero de pared (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-10-25 03:38:50"},
+{"id":"66","orden_id":"19","evento":"📦 Se añadió el insumo: Vitrificante Chilcorrofin 65 mate (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-10-25 03:44:36"},
+{"id":"67","orden_id":"20","evento":"📐 Sistema: Se cargó y vinculó con éxito el archivo de modelado tridimensional .GLB para inspección VR.","fecha_registro":"2026-10-28 17:39:34"},
+{"id":"68","orden_id":"20","evento":"📦 Se añadió el insumo: 1x5 cepillado (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:41:47"},
+{"id":"69","orden_id":"20","evento":"📦 Se añadió el insumo: Tablón de alerce (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:42:31"},
+{"id":"70","orden_id":"20","evento":"📦 Se añadió el insumo: Grabado láser (Cant: 15 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:43:07"},
+{"id":"71","orden_id":"20","evento":"📦 Se añadió el insumo: 1x5 cepillado (Cant: 2 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:43:59"},
+{"id":"72","orden_id":"20","evento":"📦 Se añadió el insumo: Grabado láser (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:44:33"},
+{"id":"73","orden_id":"20","evento":"📦 Se añadió el insumo: Grabado láser (Cant: 15 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:44:56"},
+{"id":"74","orden_id":"20","evento":"📦 Se añadió el insumo: Vaselina (Cant: 15 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:45:53"},
+{"id":"75","orden_id":"20","evento":"📦 Se añadió el insumo: Cola fría y tornillos (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-10-28 17:47:23"},
+{"id":"76","orden_id":"20","evento":"📅 Se actualizaron los días de trabajo estimados a: 2 jornadas.","fecha_registro":"2026-10-28 17:48:06"},
+{"id":"77","orden_id":"20","evento":"✏️ Se cambió el nombre del proyecto a: 15 Galvanos II Feria de la Educación Superior","fecha_registro":"2026-10-28 17:53:18"},
+{"id":"78","orden_id":"19","evento":"📅 Se actualizaron los días de trabajo estimados a: 2 jornadas.","fecha_registro":"2026-11-16 14:44:35"},
+{"id":"79","orden_id":"21","evento":"📐 Sistema: Se cargó y vinculó con éxito el archivo de modelado tridimensional .GLB para inspección VR.","fecha_registro":"2026-11-17 22:47:46"},
+{"id":"80","orden_id":"21","evento":"🪚 Se inyectaron los resultados madereros del Optimizador de Cortes (Total: 3 u. de Terciado Estructural 15mm).","fecha_registro":"2026-11-17 23:04:39"},
+{"id":"81","orden_id":"20","evento":"✅ Cierre: Proyecto terminado, despachado y pagado al 100% vía [DEPOSITO_TRANSFERENCIA].","fecha_registro":"2026-11-17 23:15:00"},
+{"id":"82","orden_id":"4","evento":"✅ Cierre: Proyecto terminado, despachado y pagado al 100% vía [DEPOSITO_TRANSFERENCIA].","fecha_registro":"2026-11-17 23:15:11"},
+{"id":"83","orden_id":"21","evento":"📦 Se añadió el insumo: Terciado Estructural 15mm (Cant: 2 u. \/ Uso: 100%).","fecha_registro":"2026-11-17 23:15:57"},
+{"id":"84","orden_id":"21","evento":"📦 Se añadió el insumo: Tiradores acero inox 20cm (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-11-17 23:17:44"},
+{"id":"85","orden_id":"21","evento":"📦 Se añadió el insumo: MDF 3mm (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-11-17 23:26:18"},
+{"id":"86","orden_id":"21","evento":"📦 Se añadió el insumo: Bisagras recta 35mm cierre suave (Cant: 1 u. \/ Uso: 100%).","fecha_registro":"2026-11-17 23:30:31"},
+{"id":"87","orden_id":"21","evento":"✏️ Se cambió el nombre del proyecto a: Mueble de cocina","fecha_registro":"2026-11-17 23:33:10"},
+{"id":"88","orden_id":"21","evento":"🚀 La cotización fue aprobada comercialmente y pasó oficialmente a Fabricación en Taller.","fecha_registro":"2026-11-22 15:52:35"},
+{"id":"89","orden_id":"19","evento":"✅ Cierre: Proyecto terminado, despachado y pagado al 100% vía [DEPOSITO_TRANSFERENCIA].","fecha_registro":"2026-12-24 15:39:10"}
+]
+}
+,{"type":"table","name":"productos","database":"pyme_system","data":
+[
+
+]
+}
+,{"type":"table","name":"taller_gastos","database":"pyme_system","data":
+[
+{"id":"5","item":"Luz","monto":"87200","fecha_gasto":"2026-08-29","categoria":"General","categoria_gasto":"Cuentas Fijas (Luz, Arriendo)","forma_pago":"Efectivo \/ Débito","mes_periodo":"Agosto 2026","estado_gasto":"Pendiente"},
+{"id":"6","item":"Herramientas","monto":"205554","fecha_gasto":"2026-08-29","categoria":"General","categoria_gasto":"Materiales \/ Insumos","forma_pago":"Tarjeta de Crédito","mes_periodo":"Agosto 2026","estado_gasto":"Pendiente"}
+]
+}
+,{"type":"table","name":"taller_herramientas","database":"pyme_system","data":
+[
+{"id":"1","nombre":"Disco de Sierra Principal 96D","marca_modelo":"Leitz \/ Escuadradora","estado":"operativa","custodia":"galpon","proximo_afilado_mantencion":"2026-11-15","fecha_registro":"2026-08-16 23:25:54"},
+{"id":"2","nombre":"Rotomartillo SDS Plus","marca_modelo":"Bosch Heavy Duty","estado":"operativa","custodia":"camioneta_flete","proximo_afilado_mantencion":"2027-02-10","fecha_registro":"2026-08-16 23:25:54"},
+{"id":"3","nombre":"Sierra de Banco","marca_modelo":"Stanley","estado":"operativa","custodia":"galpon","proximo_afilado_mantencion":null,"fecha_registro":"2026-08-18 00:02:52"}
+]
+}
+,{"type":"table","name":"taller_retazos","database":"pyme_system","data":
+[
+{"id":"1","tipo_material":"plancha_melamina","nombre_material":"Terciado Estructural 15mm","largo_mm":"1220","ancho_mm":"1000","espesor_mm":"15","ubicacion_estante":"Estante Mermas A","estado":"utilizado","fecha_registro":"2026-08-16 23:18:43"}
+]
+}
+,{"type":"table","name":"taller_tareas","database":"pyme_system","data":
+[
+{"id":"1","tarea":"Lijar bordes del mesón de Marco y aplicar resina","estado":"pendiente","fecha_creacion":"2026-08-15 15:21:06"},
+{"id":"2","tarea":"Cortar los galvanos de Alex","estado":"completado","fecha_creacion":"2026-08-15 15:21:36"},
+{"id":"3","tarea":"Cortar galvanos del encuentro de bandas","estado":"completado","fecha_creacion":"2026-08-15 15:21:48"},
+{"id":"4","tarea":"Cortar galvanos Alex parte superior y prensar","estado":"completado","fecha_creacion":"2026-08-15 21:40:35"},
+{"id":"5","tarea":"Grabar galvanos","estado":"completado","fecha_creacion":"2026-08-15 21:40:43"}
+]
+}
+,{"type":"table","name":"taller_usuarios","database":"pyme_system","data":
+[
+{"id":"1","usuario":"chalo","contrasena_encriptada":"$2y$10$UoO3pUvC9H3kO.1UqY3DRe8R\/b0.Mv5F97vQ9Xv5B8PqHh6TfPZSy","nombre_real":"Gonzalo Chalo"}
+]
+}
+]

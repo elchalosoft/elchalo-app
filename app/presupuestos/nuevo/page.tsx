@@ -5,6 +5,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import {
   collection,
   addDoc,
+  getDocs,
   onSnapshot,
   query,
   orderBy,
@@ -180,6 +181,13 @@ export default function NuevoPresupuestoPage() {
 
     setGuardando(true);
     try {
+        const snapTodas = await getDocs(collection(db, "ordenes"));
+const maxFolio = snapTodas.docs.reduce(
+  (max, d) => Math.max(max, Number(d.data().folio) || 0),
+  0
+);
+const siguienteFolio = maxFolio + 1;
+
       const docRef = await addDoc(collection(db, "ordenes"), {
         cliente: cliente.trim(),
         telefono: telefono.trim(),
