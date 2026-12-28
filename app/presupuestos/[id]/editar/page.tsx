@@ -188,7 +188,7 @@ export default function EditarPresupuestoPage() {
         archivo_3d: archivo3d.trim(),
 
       });
-
+      setGuardando(false);
       router.push(`/presupuestos/${id}`);
     } catch (error) {
       alert("Error al actualizar el presupuesto.");
