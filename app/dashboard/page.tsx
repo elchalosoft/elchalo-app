@@ -2,7 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { collection, onSnapshot, query, orderBy, doc, updateDoc } from "firebase/firestore";
+import {
+  collection,
+  onSnapshot,
+  query,
+  orderBy,
+  doc,
+  updateDoc,
+  addDoc,
+  getDocs,
+  serverTimestamp,
+} from "firebase/firestore";
 import { auth, db } from "../../lib/firebase";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -13,6 +23,8 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [presupuestos, setPresupuestos] = useState<any[]>([]);
   const [gastos, setGastos] = useState<any[]>([]);
+  const [busqueda, setBusqueda] = useState("");
+  const [filtroEstado, setFiltroEstado] = useState("Todos");
   const router = useRouter();
 
   useEffect(() => {
@@ -73,7 +85,56 @@ export default function DashboardPage() {
     await updateDoc(doc(db, "gastos", idCuenta), { estado: "Pagado" });
   };
 
+  // DUPLICAR PRESUPUESTO EXISTENTE CON NUEVO FOLIO
+  const handleDuplicarPresupuesto = async (origen: any) => {
+    if (!confirm(`¿Clonar "${origen.nombre_proyecto}" como un nuevo presupuesto?`)) return;
+
+    const snapTodas = await getDocs(collection(db, "ordenes"));
+    const maxFolio = snapTodas.docs.reduce(
+      (max, d) => Math.max(max, Number(d.data().folio) || 0),
+      0
+    );
+    const siguienteFolio = maxFolio + 1;
+
+    const { id, creado_en, ...datosCopia } = origen;
+
+    const nuevoDoc = await addDoc(collection(db, "ordenes"), {
+      ...datosCopia,
+      folio: siguienteFolio,
+      nombre_proyecto: `${origen.nombre_proyecto} (Copia)`,
+      estado_obra: "Cotizado",
+      fecha_emision: new Date().toLocaleDateString("es-CL"),
+      abono: 0,
+      saldo_pendiente: Number(origen.total_final) || 0,
+      creado_en: serverTimestamp(),
+    });
+
+    router.push(`/presupuestos/${nuevoDoc.id}/editar`);
+  };
+
+  // FILTRADO EN TIEMPO REAL DE LA TABLA
+  const presupuestosFiltrados = presupuestos.filter((p) => {
+    const estadoActual = p.estado_obra || "Cotizado";
+    const cumpleEstado = filtroEstado === "Todos" || estadoActual === filtroEstado;
+
+    const texto = busqueda.toLowerCase();
+    const folioStr = p.folio ? String(p.folio).padStart(3, "0") : "";
+    const cumpleBusqueda =
+      !texto ||
+      (p.cliente || "").toLowerCase().includes(texto) ||
+      (p.nombre_proyecto || "").toLowerCase().includes(texto) ||
+      folioStr.includes(texto);
+
+    return cumpleEstado && cumpleBusqueda;
+  });
+
   const formatoCLP = (val: number) => "$" + Math.round(val).toLocaleString("es-CL");
+  const badgeEstado = (estado: string) => {
+    if (estado === "En Taller") return "bg-blue-100 text-blue-800 border border-blue-200";
+    if (estado === "Listo") return "bg-purple-100 text-purple-800 border border-purple-200";
+    if (estado === "Entregado") return "bg-emerald-100 text-emerald-800 border border-emerald-200";
+    return "bg-amber-100 text-amber-800 border border-amber-200";
+  };
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 pb-12">
@@ -169,25 +230,45 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* TABLA DE ÚLTIMOS PRESUPUESTOS */}
+        {/* TABLA DE PRESUPUESTOS CON FILTROS Y BUSCADOR */}
         <div className="bg-white p-6 rounded-xl shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
             <h2 className="text-base font-bold text-slate-800">
-              📋 Últimos Presupuestos ({presupuestos.length})
+              📋 Presupuestos y Obras ({presupuestosFiltrados.length})
             </h2>
-            <Link
-              href="/presupuestos/nuevo"
-              className="text-xs font-bold text-blue-600 hover:underline"
-            >
-              + Crear nuevo presupuesto →
-            </Link>
+
+            {/* BUSCADOR */}
+            <input
+              type="text"
+              placeholder="🔍 Buscar por cliente, obra o folio (#001)..."
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+              className="w-full sm:w-72 p-2 border border-slate-300 rounded-md text-xs"
+            />
+          </div>
+
+          {/* BOTONES DE FILTRO RÁPIDO POR ESTADO */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {["Todos", "Cotizado", "En Taller", "Listo", "Entregado"].map((est) => (
+              <button
+                key={est}
+                onClick={() => setFiltroEstado(est)}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                  filtroEstado === est
+                    ? "bg-slate-900 text-amber-400"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                {est}
+              </button>
+            ))}
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-50 text-slate-500 text-xs uppercase border-b">
-                  <th className="p-3">Fecha</th>
+                  <th className="p-3">Folio / Fecha</th>
                   <th className="p-3">Cliente</th>
                   <th className="p-3">Proyecto / Mueble</th>
                   <th className="p-3">Estado</th>
@@ -196,46 +277,69 @@ export default function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {presupuestos.map((p) => (
-                  <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50">
-                    <td className="p-3 text-xs text-slate-500">{p.fecha_emision}</td>
-                    <td className="p-3 font-medium">{p.cliente}</td>
-                   <td className="p-3">
-  <span className="font-bold text-amber-600 mr-2">
-    #{p.folio ? String(p.folio).padStart(3, "0") : "---"}
-  </span>
-  {p.nombre_proyecto}
-</td>
+                {presupuestosFiltrados.map((p) => {
+                  const est = p.estado_obra || "Cotizado";
+                  return (
+                    <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50">
+                      <td className="p-3 text-xs">
+                        <span className="font-bold text-amber-600 block">
+                          #{p.folio ? String(p.folio).padStart(3, "0") : "---"}
+                        </span>
+                        <span className="text-slate-400">{p.fecha_emision}</span>
+                      </td>
+                      <td className="p-3 font-medium">{p.cliente}</td>
+                      <td className="p-3">
+                        {p.nombre_proyecto}
+                        {p.archivo_3d && (
+                          <span
+                            className="ml-2 text-[11px] bg-slate-800 text-amber-400 px-1.5 py-0.5 rounded font-bold"
+                            title="Incluye modelo 3D"
+                          >
+                            🧊 3D
+                          </span>
+                        )}
+                      </td>
+                      <td className="p-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeEstado(
+                            est
+                          )}`}
+                        >
+                          {est}
+                        </span>
+                      </td>
+                      <td className="p-3 text-right font-bold text-slate-800">
+                        {formatoCLP(p.total_final || 0)}
+                      </td>
+                      <td className="p-3 text-center space-x-2 whitespace-nowrap">
+                        <Link
+                          href={`/presupuestos/${p.id}`}
+                          className="text-blue-600 hover:underline font-bold text-xs"
+                        >
+                          📄 PDF
+                        </Link>
+                        <Link
+                          href={`/presupuestos/${p.id}/editar`}
+                          className="text-amber-600 hover:underline font-bold text-xs"
+                        >
+                          ✏️ Editar
+                        </Link>
+                        <button
+                          onClick={() => handleDuplicarPresupuesto(p)}
+                          className="text-slate-600 hover:text-slate-900 font-bold text-xs cursor-pointer"
+                          title="Clonar este presupuesto con nuevo folio"
+                        >
+                          📋 Clonar
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
 
-                    <td className="p-3">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
-                        {p.estado_obra || "Cotizado"}
-                      </span>
-                    </td>
-                    <td className="p-3 text-right font-bold text-slate-800">
-                      {formatoCLP(p.total_final || 0)}
-                    </td>
-                    <td className="p-3 text-center space-x-3">
-                      <Link
-                        href={`/presupuestos/${p.id}`}
-                        className="text-blue-600 hover:underline font-bold"
-                      >
-                        Ver PDF
-                      </Link>
-                      <Link
-                        href={`/presupuestos/${p.id}/editar`}
-                        className="text-amber-600 hover:underline font-bold"
-                      >
-                        ✏️ Editar
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-
-                {presupuestos.length === 0 && (
+                {presupuestosFiltrados.length === 0 && (
                   <tr>
                     <td colSpan={6} className="text-center py-8 text-slate-400 italic text-xs">
-                      Aún no hay presupuestos guardados. Haz clic en "+ Nuevo Presupuesto" para empezar.
+                      No se encontraron obras con ese filtro o búsqueda.
                     </td>
                   </tr>
                 )}
