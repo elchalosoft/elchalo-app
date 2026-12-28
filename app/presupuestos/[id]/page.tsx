@@ -8,19 +8,20 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Visor3D from "../../../components/Visor3D";
 
-
-export default function FichaPresupuestoPage() {
+export default function VerPresupuestoPage() {
   const [user, setUser] = useState<any>(null);
-  const [pedido, setPedido] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [nuevoAbono, setNuevoAbono] = useState("");
-  const [id, setId] = useState<string>("");
+  const [id, setId] = useState("");
+  const [pedido, setPedido] = useState<any>(null);
+
+  const [montoNuevoAbono, setMontoNuevoAbono] = useState("");
+  const [metodoAbono, setMetodoAbono] = useState("Transferencia");
   const router = useRouter();
 
-  // 1. CANDADO DE SEGURIDAD Y LECTURA DE ID DESDE URL
   useEffect(() => {
-    const pathId = window.location.pathname.split("/").pop() || "";
-    setId(pathId);
+    const segmentos = window.location.pathname.split("/");
+    const pedidoId = segmentos[segmentos.length - 1] || "";
+    setId(pedidoId);
 
     const unsub = onAuthStateChanged(auth, (currentUser) => {
       if (!currentUser) {
@@ -32,18 +33,15 @@ export default function FichaPresupuestoPage() {
     return () => unsub();
   }, [router]);
 
-  // 2. CARGAR DATOS DEL PRESUPUESTO DESDE FIRESTORE
   useEffect(() => {
     if (!user || !id || id === "[id]") return;
 
     const cargarPedido = async () => {
       const snap = await getDoc(doc(db, "ordenes", id));
       if (snap.exists()) {
-        const data = snap.data();
-        setPedido({ id: snap.id, ...data });
-        setNuevoAbono(String(data.abono || 0));
+        setPedido({ id: snap.id, ...snap.data() });
       } else {
-        alert("El presupuesto no existe.");
+        alert("⚠️ No se encontró el presupuesto.");
         router.push("/dashboard");
       }
       setLoading(false);
@@ -51,23 +49,76 @@ export default function FichaPresupuestoPage() {
 
     cargarPedido();
   }, [user, id, router]);
-  // 3. ACTUALIZAR ABONO EN VIVO
-  const handleActualizarAbono = async () => {
-    const abonoNum = Number(nuevoAbono) || 0;
-    const saldo = (pedido.total_final || 0) - abonoNum;
+
+  // Registrar un nuevo abono parcial en el historial
+  const handleRegistrarAbono = async () => {
+    const montoNum = Math.round(Number(montoNuevoAbono) || 0);
+    if (montoNum <= 0) return alert("⚠️ Ingresa un monto válido mayor a $0.");
+
+    const historialActual: any[] = Array.isArray(pedido.historial_abonos)
+      ? pedido.historial_abonos
+      : Number(pedido.abono) > 0
+      ? [
+          {
+            fecha: pedido.fecha_emision || new Date().toLocaleDateString("es-CL"),
+            monto: Number(pedido.abono),
+            metodo: "Abono Inicial",
+          },
+        ]
+      : [];
+
+    const nuevoRegistro = {
+      fecha: new Date().toLocaleDateString("es-CL"),
+      monto: montoNum,
+      metodo: metodoAbono,
+    };
+
+    const nuevoHistorial = [...historialActual, nuevoRegistro];
+    const totalAbonado = nuevoHistorial.reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const nuevoSaldo = Math.max(0, (Number(pedido.total_final) || 0) - totalAbonado);
 
     await updateDoc(doc(db, "ordenes", id), {
-      abono: abonoNum,
-      saldo_pendiente: saldo,
+      historial_abonos: nuevoHistorial,
+      abono: totalAbonado,
+      saldo_pendiente: nuevoSaldo,
     });
 
-    setPedido({ ...pedido, abono: abonoNum, saldo_pendiente: saldo });
-    alert("✅ Abono actualizado correctamente.");
+    setPedido({
+      ...pedido,
+      historial_abonos: nuevoHistorial,
+      abono: totalAbonado,
+      saldo_pendiente: nuevoSaldo,
+    });
+    setMontoNuevoAbono("");
   };
 
-  // 4. ELIMINAR PRESUPUESTO
-  const handleEliminar = async () => {
-    if (!confirm("¿Seguro que deseas eliminar esta cotización de forma permanente?")) return;
+  // Eliminar un abono mal ingresado
+  const handleEliminarAbono = async (indice: number) => {
+    if (!confirm("¿Eliminar este registro de pago?")) return;
+    const historialActual: any[] = Array.isArray(pedido.historial_abonos)
+      ? pedido.historial_abonos
+      : [];
+
+    const nuevoHistorial = historialActual.filter((_, idx) => idx !== indice);
+    const totalAbonado = nuevoHistorial.reduce((acc, item) => acc + (Number(item.monto) || 0), 0);
+    const nuevoSaldo = Math.max(0, (Number(pedido.total_final) || 0) - totalAbonado);
+
+    await updateDoc(doc(db, "ordenes", id), {
+      historial_abonos: nuevoHistorial,
+      abono: totalAbonado,
+      saldo_pendiente: nuevoSaldo,
+    });
+
+    setPedido({
+      ...pedido,
+      historial_abonos: nuevoHistorial,
+      abono: totalAbonado,
+      saldo_pendiente: nuevoSaldo,
+    });
+  };
+
+  const handleEliminarObra = async () => {
+    if (!confirm(`¿Seguro que deseas eliminar "${pedido.nombre_proyecto}"?`)) return;
     await deleteDoc(doc(db, "ordenes", id));
     router.push("/dashboard");
   };
@@ -75,284 +126,292 @@ export default function FichaPresupuestoPage() {
   if (loading || !pedido) {
     return (
       <div className="min-h-screen bg-slate-100 flex items-center justify-center font-bold text-slate-600">
-        Generando documento formal...
+        Cargando ficha del presupuesto...
       </div>
     );
   }
 
   const formatoCLP = (val: number) => "$" + Math.round(val).toLocaleString("es-CL");
+  const folioTexto = pedido.folio
+    ? `#${String(pedido.folio).padStart(3, "0")}`
+    : `#${id.slice(0, 6).toUpperCase()}`;
 
-  // ENLACE DIRECTO A WHATSAPP CON RESUMEN
-  const mensajeWsp = encodeURIComponent(
-    `Hola ${pedido.cliente}, te saluda Gonzalo de *elchalo muebles*. Te envío el resumen de tu presupuesto por *${pedido.nombre_proyecto}*:\n\n` +
-      `💰 *Total Obra (IVA incl.):* ${formatoCLP(pedido.total_final)}\n` +
-      (pedido.abono > 0 ? `✅ *Abono registrado:* ${formatoCLP(pedido.abono)}\n👉 *Saldo pendiente:* ${formatoCLP(pedido.saldo_pendiente)}\n` : "") +
-      `\nQuedo atento a tus comentarios para coordinar el inicio en taller.`
+  const mensajeWhatsapp = encodeURIComponent(
+    `Hola ${pedido.cliente}, te comparto el resumen de tu presupuesto (${folioTexto}) por "${
+      pedido.nombre_proyecto
+    }" en *elchalo muebles*:\n\n` +
+      `• Total Obra (IVA incl.): *${formatoCLP(pedido.total_final || 0)}*\n` +
+      `• Total Abonado: *${formatoCLP(pedido.abono || 0)}*\n` +
+      `• Saldo Pendiente: *${formatoCLP(pedido.saldo_pendiente || 0)}*\n\n` +
+      `Quedo atento a tus comentarios. ¡Saludos desde Chonchi!`
   );
-  const linkWhatsapp = `https://wa.me{pedido.telefono?.replace(/\D/g, "")}?text=${mensajeWsp}`;
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 pb-12 print:bg-white print:pb-0">
-      {/* BARRA DE ACCIONES (Se oculta automáticamente al imprimir o guardar PDF) */}
-      <div className="bg-slate-900 text-white px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-md print:hidden">
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard" className="text-amber-400 hover:underline text-sm font-bold">
-            ← Volver al Panel
-          </Link>
+      {/* BARRA SUPERIOR DE ACCIONES */}
+      <div className="bg-slate-900 text-white px-6 py-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <Link href="/dashboard" className="text-sm text-amber-400 hover:underline font-bold">
+          ← Volver al Panel
+        </Link>
+
+        {/* FORMULARIO RÁPIDO PARA REGISTRAR ABONO PARCIAL */}
+        <div className="flex flex-wrap items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+          <span className="text-xs text-slate-300 font-bold">+ Abono:</span>
+          <input
+            type="number"
+            placeholder="$ Monto"
+            value={montoNuevoAbono}
+            onChange={(e) => setMontoNuevoAbono(e.target.value)}
+            className="w-28 px-2 py-1 rounded text-slate-900 bg-white text-xs font-bold"
+          />
+          <select
+            value={metodoAbono}
+            onChange={(e) => setMetodoAbono(e.target.value)}
+            className="px-2 py-1 rounded text-slate-900 bg-white text-xs font-bold"
+          >
+            <option value="Transferencia">Transferencia</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta / Débito">Tarjeta / Débito</option>
+          </select>
+          <button
+            type="button"
+            onClick={handleRegistrarAbono}
+            className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 px-2.5 py-1 rounded text-xs font-bold cursor-pointer"
+          >
+            Registrar
+          </button>
         </div>
 
+        {/* BOTONES DE ACCIÓN */}
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          {/* CONTROL RÁPIDO DE ABONO */}
-          <div className="flex items-center bg-slate-800 rounded px-2 py-1 border border-slate-700">
-            <span className="text-slate-400 mr-1.5">Abono ($):</span>
-            <input
-              type="number"
-              value={nuevoAbono}
-              onChange={(e) => setNuevoAbono(e.target.value)}
-              className="w-24 bg-slate-900 text-white px-1.5 py-0.5 rounded text-xs border border-slate-600"
-            />
-            <button
-              onClick={handleActualizarAbono}
-              className="ml-1.5 bg-blue-600 hover:bg-blue-700 text-white px-2 py-0.5 rounded cursor-pointer"
-            >
-              Guardar
-            </button>
-          </div>
-
           <a
-            href={linkWhatsapp}
+            href={`https://wa.me{pedido.telefono || "569"}?text=${mensajeWhatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-md"
+            className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-md"
           >
-            💬 Enviar por WhatsApp
+            💬 WhatsApp
           </a>
 
           <button
             onClick={() => window.print()}
             className="bg-amber-400 hover:bg-amber-500 text-slate-900 px-3 py-2 rounded-md cursor-pointer"
           >
-            📄 Imprimir / Guardar PDF
+            📄 Imprimir / PDF
           </button>
-                    <Link
+
+          <Link
+            href={`/presupuestos/${id}/taller`}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-md"
+          >
+            🪚 Taller
+          </Link>
+
+          <Link
             href={`/presupuestos/${id}/editar`}
             className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md"
           >
-            ✏️ Editar Obra
+            ✏️ Editar
           </Link>
-          <Link
-  href={`/presupuestos/${id}/taller`}
-  className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-md"
->
-  🪚 Hoja de Taller
-</Link>
 
           <button
-            onClick={handleEliminar}
-            className="bg-red-950/60 border border-red-500/40 text-red-400 hover:bg-red-900/60 px-2.5 py-2 rounded-md cursor-pointer"
-            title="Eliminar Cotización"
+            onClick={handleEliminarObra}
+            className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-md cursor-pointer"
+            title="Eliminar presupuesto"
           >
             🗑️
           </button>
         </div>
       </div>
 
-      {/* HOJA DOCUMENTAL FORMAL */}
-      <div className="max-w-4xl mx-auto mt-6 bg-white p-10 rounded-xl shadow-md relative overflow-hidden print:shadow-none print:mt-0 print:p-4">
-        {/* SELLO DE AGUA TRANSPARENTE EN EL CENTRO */}
-        <img
-          src="/logo.png"
-          alt="Sello de Agua"
-          className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] opacity-[0.04]"
-        />
+      {/* DOCUMENTO FORMAL / PDF */}
+      <div className="max-w-4xl mx-auto mt-6 bg-white p-10 rounded-xl shadow-md border-t-8 border-amber-400 relative overflow-hidden print:shadow-none print:mt-0 print:p-2">
+        {/* SELLO DE AGUA */}
+        <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
+          <span className="text-7xl font-black uppercase tracking-widest -rotate-12 text-slate-900">
+            elchalo muebles
+          </span>
+        </div>
 
-        {/* ENCABEZADO CORPORATIVO */}
-        <div className="flex flex-wrap items-center justify-between border-b-2 border-slate-100 pb-6 mb-6 gap-4">
-          <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Logo" className="h-20 w-auto rounded-lg object-contain" />
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900 tracking-wide uppercase">
-                ELCHALO MUEBLES
-              </h1>
-              <p className="text-xs font-bold text-amber-500">
-                Fabricación a Medida & Diseño Industrial
-              </p>
-            </div>
+        {/* MEMBRETE SUPERIOR */}
+        <div className="flex flex-wrap justify-between items-start border-b-2 border-slate-200 pb-6 mb-6 relative z-10">
+          <div>
+            <h1 className="text-3xl font-black tracking-tight text-slate-900">
+              elchalo <span className="text-amber-500">muebles</span>
+            </h1>
+            <p className="text-xs text-slate-500 mt-1">
+              Diseño y Fabricación de Muebles a Medida · Chonchi, Chiloé
+            </p>
+            <p className="text-xs text-slate-500">WhatsApp: +56 9 5005 9470</p>
           </div>
 
           <div className="text-right">
-            <h2 className="text-lg font-bold text-slate-900 uppercase">PRESUPUESTO FORMAL</h2>
-            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Folio: #{pedido.folio ? String(pedido.folio).padStart(3, "0") : id.slice(0, 6).toUpperCase()}
-              <br />
-              <b>Fecha Emisión:</b> {pedido.fecha_emision}
-              <br />
-              <b>Validez Oferta:</b> 15 Días Correlativos
-            </p>
+            <span className="inline-block bg-slate-900 text-amber-400 text-xs font-bold px-3 py-1 rounded uppercase tracking-wider">
+              Presupuesto Formal
+            </span>
+            <div className="text-xl font-black text-slate-800 mt-2">Folio: {folioTexto}</div>
+            <div className="text-xs text-slate-500">Fecha emisión: {pedido.fecha_emision}</div>
+            <div className="text-xs font-bold text-blue-700 mt-0.5">
+              Estado: {pedido.estado_obra || "Cotizado"}
+            </div>
           </div>
         </div>
 
-        {/* BLOQUE DE DATOS DEL CLIENTE Y PROYECTO */}
-        <div className="bg-slate-50 border-l-4 border-amber-400 p-4 rounded-r-lg grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-xs">
+        {/* DATOS DEL CLIENTE Y PROYECTO */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 relative z-10 text-sm">
           <div>
-            <span className="font-bold text-slate-400 uppercase block mb-1">
-              👤 Datos del Solicitante:
-            </span>
-            <p className="text-slate-700">
-              <b>Cliente Mandante:</b> {pedido.cliente}
-              <br />
-              <b>Contacto Directo:</b> +{pedido.telefono}
-            </p>
+            <span className="text-[11px] font-bold text-slate-400 uppercase block">Cliente</span>
+            <span className="font-bold text-slate-900 text-base">{pedido.cliente}</span>
+            {pedido.telefono && (
+              <span className="block text-xs text-slate-500 mt-0.5">Tel: +{pedido.telefono}</span>
+            )}
           </div>
-          <div className="sm:border-l sm:border-dashed sm:border-slate-300 sm:pl-4">
-            <span className="font-bold text-slate-400 uppercase block mb-1">
-              📦 Detalle del Proyecto:
+          <div>
+            <span className="text-[11px] font-bold text-slate-400 uppercase block">
+              Proyecto / Mueble Cotizado
             </span>
-            <p className="text-slate-700">
-              <b>Obra Requerida:</b> {pedido.nombre_proyecto}
-              <br />
-              <b>Plazo de Entrega:</b> En base a cronograma de taller ({pedido.dias_trabajo} jornadas).
-            </p>
+            <span className="font-bold text-slate-900 text-base">{pedido.nombre_proyecto}</span>
+            <span className="block text-xs text-slate-500 mt-0.5">
+              Plazo estimado fabricación: {pedido.dias_trabajo || 1} jornada(s)
+            </span>
           </div>
         </div>
-{pedido.archivo_3d && (
-  <Visor3D rutaArchivo={pedido.archivo_3d} titulo={pedido.nombre_proyecto} />
-)}
 
+        {/* VISOR 3D INTERACTIVO */}
+        {pedido.archivo_3d && (
+          <Visor3D rutaArchivo={pedido.archivo_3d} titulo={pedido.nombre_proyecto} />
+        )}
         {/* TABLA DE INSUMOS Y MATERIALES */}
-        <h3 className="text-sm font-bold text-slate-800 border-b-2 border-slate-100 pb-2 mb-3">
-          📋 Desglose de Insumos, Herrajes y Cubicaciones
-        </h3>
-        <table className="w-full text-left border-collapse text-xs mb-8">
-          <thead>
-            <tr className="bg-slate-100 text-slate-600 uppercase">
-              <th className="p-2.5">Descripción del Componente Técnico</th>
-              <th className="p-2.5 text-center">Cantidad</th>
-              <th className="p-2.5 text-right">Costo Proporcional</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(pedido.materiales || []).map((m: any, idx: number) => (
-              <tr key={idx} className="border-b border-slate-100">
-                <td className="p-2.5">📦 {m.descripcion}</td>
-                <td className="p-2.5 text-center">{m.cantidad} u.</td>
-                <td className="p-2.5 text-right">{formatoCLP(m.costo)}</td>
+        <div className="mb-8 relative z-10">
+          <h2 className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-3">
+            Especificación de Materiales y Componentes
+          </h2>
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="bg-slate-900 text-white text-xs uppercase">
+                <th className="p-3">Descripción del Componente / Material</th>
+                <th className="p-3 text-center w-24">Cantidad</th>
               </tr>
-            ))}
-            {pedido.tiene_cajones && (
-              <tr className="border-b border-slate-100">
-                <td className="p-2.5">🔩 Componentes de Despiece para Sistema de Cajoneras Telescópicas</td>
-                <td className="p-2.5 text-center">1 Módulo</td>
-                <td className="p-2.5 text-right text-slate-500">Incluido</td>
-              </tr>
-            )}
-            {Number(pedido.total_tapacanto_metros) > 0 && (
-              <tr className="border-b border-slate-100">
-                <td className="p-2.5">📏 Cubicaciones de Revestimientos y Tapacantos PVC Aplicados</td>
-                <td className="p-2.5 text-center">{pedido.total_tapacanto_metros} mt</td>
-                <td className="p-2.5 text-right text-slate-500">Incluido</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-        {/* DESGLOSE FINANCIERO TRANSPARENTE AL ANCHO COMPLETO */}
-        <div className="break-inside-avoid">
-          <h3 className="text-sm font-bold text-slate-800 border-b-2 border-slate-100 pb-2 mb-3">
-            💰 Resumen Económico y Desglose Técnico
-          </h3>
-          <table className="w-full text-left border-collapse text-xs">
+            </thead>
             <tbody>
-              <tr className="border-b border-slate-100">
-                <td className="p-2.5 w-3/4">
-                  <b>📦 Costo Total de Materiales e Insumos:</b>
-                  <br />
-                  <span className="text-slate-500 text-[11px]">
-                    Maderas, tapacantos, fijaciones y herrajes aplicados directamente a los módulos.
-                  </span>
-                </td>
-                <td className="p-2.5 text-right font-medium">
-                  {formatoCLP(pedido.costo_materiales || 0)}
-                </td>
-              </tr>
-
-              <tr className="border-b border-slate-100">
-                <td className="p-2.5">
-                  <b>🪚 Mano de Obra & Operación de Galpón:</b>
-                  <br />
-                  <span className="text-slate-500 text-[11px]">
-                    Carga horaria técnica asignada para dimensionado, armado y pre-ajuste ({pedido.dias_trabajo} jornadas).
-                  </span>
-                </td>
-                <td className="p-2.5 text-right font-medium">
-                  {formatoCLP(pedido.mano_obra || 0)}
-                </td>
-              </tr>
-
-              <tr className="border-b border-slate-100">
-                <td className="p-2.5">
-                  <b>🚚 Operación Logística, Traslados y Montaje en Terreno:</b>
-                  <br />
-                  <span className="text-slate-500 text-[11px]">
-                    Acarreo seguro de tableros desde barraca, combustible y montaje final en domicilio.
-                  </span>
-                </td>
-                <td className="p-2.5 text-right font-medium">
-                  {formatoCLP(pedido.gasto_logistico || 0)}
-                </td>
-              </tr>
-
-              <tr className="border-b border-slate-100">
-                <td className="p-2.5">
-                  <b>✨ Margen de Utilidad, Diseño & Depreciación:</b>
-                  <br />
-                  <span className="text-slate-500 text-[11px]">
-                    Planificación de planos, optimización técnica de cortes de la PyME y amortización de maquinaria.
-                  </span>
-                </td>
-                <td className="p-2.5 text-right font-medium text-emerald-700">
-                  {formatoCLP(pedido.utilidad_y_recargo || 0)}
-                </td>
-              </tr>
-
-              <tr className="border-b border-slate-100 text-slate-500">
-                <td className="p-2.5 pt-4">(+) Valor Neto General:</td>
-                <td className="p-2.5 pt-4 text-right font-medium">
-                  {formatoCLP(pedido.subtotal_neto || 0)}
-                </td>
-              </tr>
-
-              <tr className="border-b border-slate-100 text-slate-500">
-                <td className="p-2.5">(+) Impuesto IVA (19%):</td>
-                <td className="p-2.5 text-right font-medium">{formatoCLP(pedido.iva || 0)}</td>
-              </tr>
-
-              <tr className="bg-slate-50 border-y-2 border-blue-900 text-blue-950 font-bold text-sm">
-                <td className="p-3">VALOR TOTAL OBRA:</td>
-                <td className="p-3 text-right text-base">
-                  {formatoCLP(pedido.total_final || 0)}
-                </td>
-              </tr>
-
-              {Number(pedido.abono) > 0 && (
-                <>
-                  <tr className="border-b border-slate-100 text-emerald-700 font-bold">
-                    <td className="p-2.5 pt-3">(-) Abono Inicial Registrado:</td>
-                    <td className="p-2.5 pt-3 text-right">{formatoCLP(pedido.abono)}</td>
+              {pedido.materiales && pedido.materiales.length > 0 ? (
+                pedido.materiales.map((m: any, i: number) => (
+                  <tr key={i} className="border-b border-slate-200">
+                    <td className="p-3 font-medium text-slate-800">{m.descripcion}</td>
+                    <td className="p-3 text-center font-bold">{m.cantidad}</td>
                   </tr>
-                  <tr className="bg-blue-50 text-blue-800 font-bold">
-                    <td className="p-2.5">👉 SALDO FINAL POR COBRAR:</td>
-                    <td className="p-2.5 text-right">{formatoCLP(pedido.saldo_pendiente)}</td>
-                  </tr>
-                </>
+                ))
+              ) : (
+                <tr className="border-b border-slate-200">
+                  <td className="p-3 font-medium text-slate-800">
+                    Fabricación integral según diseño y medidas acordadas ({pedido.nombre_proyecto})
+                  </td>
+                  <td className="p-3 text-center font-bold">1</td>
+                </tr>
+              )}
+              {Number(pedido.total_tapacanto_metros) > 0 && (
+                <tr className="border-b border-slate-200 bg-slate-50/60">
+                  <td className="p-3 text-slate-700">
+                    Terminación cantos vistos con Tapacanto PVC ({pedido.total_tapacanto_metros} mts)
+                  </td>
+                  <td className="p-3 text-center font-bold">{pedido.total_tapacanto_metros} m</td>
+                </tr>
+              )}
+              {pedido.tiene_cajones && (
+                <tr className="border-b border-slate-200 bg-slate-50/60">
+                  <td className="p-3 text-slate-700">
+                    Sistema de cajoneras con correderas telescópicas reforzadas
+                  </td>
+                  <td className="p-3 text-center font-bold">Incluido</td>
+                </tr>
               )}
             </tbody>
           </table>
         </div>
 
-        {/* PIE DE PÁGINA FORMAL */}
-        <div className="mt-10 pt-4 border-t border-slate-200 text-center text-[11px] text-slate-400">
-          💡 elchalo muebles - Soluciones en Madera. Copia digital oficial de validez comercial integrada.
-          <br />
-          Para formalizar este presupuesto, se requiere el abono acordado en la Ficha Técnica.
+        {/* RESUMEN ECONÓMICO FINAL */}
+        <div className="flex justify-end relative z-10">
+          <div className="w-full sm:w-80 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2 text-sm">
+            <div className="flex justify-between text-slate-600">
+              <span>Valor Neto:</span>
+              <span className="font-semibold">{formatoCLP(pedido.subtotal_neto || 0)}</span>
+            </div>
+            <div className="flex justify-between text-slate-600">
+              <span>IVA (19%):</span>
+              <span className="font-semibold">{formatoCLP(pedido.iva || 0)}</span>
+            </div>
+            <div className="flex justify-between text-base font-black text-slate-900 border-t border-slate-300 pt-2">
+              <span>TOTAL OBRA:</span>
+              <span>{formatoCLP(pedido.total_final || 0)}</span>
+            </div>
+            <div className="flex justify-between text-emerald-700 font-bold pt-1">
+              <span>Total Abonado:</span>
+              <span>-{formatoCLP(pedido.abono || 0)}</span>
+            </div>
+            <div className="flex justify-between text-base font-black text-red-600 border-t border-slate-300 pt-2">
+              <span>SALDO PENDIENTE:</span>
+              <span>{formatoCLP(pedido.saldo_pendiente ?? pedido.total_final ?? 0)}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* HISTORIAL DE PAGOS / ABONOS RECIBIDOS */}
+        {((Array.isArray(pedido.historial_abonos) && pedido.historial_abonos.length > 0) ||
+          Number(pedido.abono) > 0) && (
+          <div className="mt-8 pt-4 border-t border-slate-200 relative z-10">
+            <h3 className="text-xs font-bold text-slate-700 uppercase mb-2">
+              💳 Detalle de Pagos y Abonos Recibidos
+            </h3>
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-slate-100 text-slate-600 border-b">
+                  <th className="p-2">Fecha</th>
+                  <th className="p-2">Medio de Pago</th>
+                  <th className="p-2 text-right">Monto Abonado</th>
+                  <th className="p-2 text-center w-12 print:hidden">Quitar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(Array.isArray(pedido.historial_abonos) && pedido.historial_abonos.length > 0
+                  ? pedido.historial_abonos
+                  : [
+                      {
+                        fecha: pedido.fecha_emision || "Registrado",
+                        metodo: "Abono Inicial",
+                        monto: Number(pedido.abono),
+                      },
+                    ]
+                ).map((ab: any, idx: number) => (
+                  <tr key={idx} className="border-b border-slate-100">
+                    <td className="p-2 text-slate-600">{ab.fecha}</td>
+                    <td className="p-2 font-medium">{ab.metodo}</td>
+                    <td className="p-2 text-right font-bold text-emerald-700">
+                      {formatoCLP(ab.monto)}
+                    </td>
+                    <td className="p-2 text-center print:hidden">
+                      {Array.isArray(pedido.historial_abonos) && (
+                        <button
+                          type="button"
+                          onClick={() => handleEliminarAbono(idx)}
+                          className="text-red-500 font-bold hover:underline cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* CONDICIONES COMERCIALES */}
+        <div className="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500 space-y-1 relative z-10">
+          <p>
+            • <b>Forma de pago:</b> 50% de abono para inicio de compra de materiales y fabricación;
+            50% restante contra entrega e instalación conforme.
+          </p>
+          <p>• Validez de este presupuesto: 15 días corridos desde su fecha de emisión.</p>
         </div>
       </div>
     </div>
