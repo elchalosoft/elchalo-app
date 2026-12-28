@@ -224,13 +224,14 @@ export default function VerPresupuestoPage() {
       </div>
 
         {/* MARCA DE AGUA CENTRAL CON TU LOGO */}
-        <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.08] z-0">
-          <img
-            src="/logo.png"
-            alt="Marca de agua elchalo muebles"
-            className="w-[420px] max-w-[80%] object-contain grayscale"
-          />
-        </div>
+<div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-10 print:opacity-15 z-0">
+  <img
+    src="/logo.png"
+    alt="Marca de agua elchalo muebles"
+    className="w-[420px] max-w-[80%] object-contain"
+  />
+</div>
+
 
         {/* MEMBRETE SUPERIOR CON TU LOGO A LA IZQUIERDA */}
         <div className="flex flex-wrap justify-between items-center border-b-2 border-slate-200 pb-6 mb-6 relative z-10 gap-4">
@@ -422,6 +423,6 @@ export default function VerPresupuestoPage() {
           <p>• Validez de este presupuesto: 15 días corridos desde su fecha de emisión.</p>
         </div>
       </div>
-    </div>
   );
 }
+
