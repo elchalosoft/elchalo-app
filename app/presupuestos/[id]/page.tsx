@@ -184,7 +184,7 @@ export default function VerPresupuestoPage() {
         {/* BOTONES DE ACCIÓN */}
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <a
-            href={`https://wa.me{pedido.telefono || "569"}?text=${mensajeWhatsapp}`}
+            href={`https://wa.me/{pedido.telefono || "569"}?text=${mensajeWhatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-md"
