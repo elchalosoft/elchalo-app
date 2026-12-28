@@ -447,14 +447,33 @@ const siguienteFolio = maxFolio + 1;
                 />
 
                 {/* COSTO TOTAL (EDITABLE SI SUBIÓ EL PRECIO) */}
+                {/* CANTIDAD */}
                 <input
                   type="number"
-                  placeholder="Costo total ($)"
-                  value={matCosto}
-                  onChange={(e) => setMatCosto(e.target.value)}
-                  className="sm:col-span-2 p-2.5 border border-slate-300 rounded-md text-sm"
-                  title="Si modificas este monto, se actualizará el precio en tu catálogo automáticamente"
+                  min={1}
+                  value={matCant}
+                  onChange={(e) => setMatCant(Number(e.target.value))}
+                  className="sm:col-span-2 p-2.5 border border-slate-300 rounded-md text-sm text-center"
+                  title="Cantidad de unidades / planchas"
                 />
+
+                {/* PRECIO UNITARIO ($) */}
+                <div className="sm:col-span-2">
+                  <input
+                    type="number"
+                    placeholder="Precio unit. ($)"
+                    value={matCosto}
+                    onChange={(e) => setMatCosto(e.target.value)}
+                    className="w-full p-2.5 border border-slate-300 rounded-md text-sm"
+                    title="Ingresa el valor de 1 unidad; el sistema multiplicará por la cantidad"
+                  />
+                  {Number(matCosto) > 0 && (
+                    <span className="text-[11px] font-bold text-emerald-700 block mt-0.5 text-right">
+                      Total: {formatoCLP((Number(matCant) || 1) * Number(matCosto))}
+                    </span>
+                  )}
+                </div>
+
 
                 {/* BOTÓN AÑADIR */}
                 <button
