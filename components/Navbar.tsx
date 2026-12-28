@@ -47,6 +47,10 @@ export default function Navbar() {
         >
           + Nuevo Presupuesto
         </Link>
+        <Link href="/tablas" className="hover:text-amber-400 transition">
+  📐 Apuntes
+</Link>
+
                 <Link href="/perfil" className={linkClass("/perfil")}>
           🔐 Seguridad
         </Link>
