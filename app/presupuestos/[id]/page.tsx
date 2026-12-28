@@ -175,7 +175,7 @@ export default function FichaPresupuestoPage() {
           <div className="text-right">
             <h2 className="text-lg font-bold text-slate-900 uppercase">PRESUPUESTO FORMAL</h2>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              <b>Folio:</b> #{pedido.id.slice(0, 6).toUpperCase()}
+              Folio: #{pedido.folio ? String(pedido.folio).padStart(3, "0") : id.slice(0, 6).toUpperCase()}
               <br />
               <b>Fecha Emisión:</b> {pedido.fecha_emision}
               <br />

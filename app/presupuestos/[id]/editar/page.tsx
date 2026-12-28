@@ -6,6 +6,8 @@ import {
   doc,
   getDoc,
   updateDoc,
+  addDoc,
+  serverTimestamp,
   collection,
   onSnapshot,
   query,
@@ -28,6 +30,8 @@ export default function EditarPresupuestoPage() {
   const [guardando, setGuardando] = useState(false);
   const [id, setId] = useState("");
   const [insumosLista, setInsumosLista] = useState<any[]>([]);
+    const [mostrarSugerencias, setMostrarSugerencias] = useState(false);
+  const [insumoCatalogoActivo, setInsumoCatalogoActivo] = useState<any>(null);
   const [insumoSeleccionadoId, setInsumoSeleccionadoId] = useState("");
   const router = useRouter();
   const [archivo3d, setArchivo3d] = useState("");
@@ -122,17 +126,74 @@ export default function EditarPresupuestoPage() {
     }
   };
 
-  const agregarMaterial = () => {
-    if (!matDesc.trim() || Number(matCosto) <= 0) return;
+  // FILTRAR COINCIDENCIAS MIENTRAS ESCRIBES ("mel...", "bis...", etc.)
+  const sugerenciasInsumos = matDesc.trim()
+    ? insumosLista.filter((ins) =>
+        ins.nombre?.toLowerCase().includes(matDesc.trim().toLowerCase())
+      )
+    : [];
+
+  const seleccionarSugerencia = (insumo: any) => {
+    setInsumoCatalogoActivo(insumo);
+    setMatDesc(insumo.nombre);
+    const cant = Number(matCant) || 1;
+    setMatCosto(String(insumo.precio_unitario * cant));
+    setMostrarSugerencias(false);
+  };
+
+  const handleCambioCantidad = (nuevaCantidad: number) => {
+    setMatCant(nuevaCantidad);
+    if (insumoCatalogoActivo && nuevaCantidad > 0) {
+      setMatCosto(String(insumoCatalogoActivo.precio_unitario * nuevaCantidad));
+    }
+  };
+
+  const agregarMaterial = async () => {
+    const descLimpia = matDesc.trim();
+    const cantNum = Number(matCant) || 1;
+    const costoTotalNum = Number(matCosto) || 0;
+    if (!descLimpia || costoTotalNum <= 0) return;
+
+    const precioUnitarioNuevo = Math.round(costoTotalNum / cantNum);
+
+    // 1. Si venía del catálogo y cambió su precio unitario -> actualizar en Firebase
+    if (insumoCatalogoActivo) {
+      if (precioUnitarioNuevo !== Number(insumoCatalogoActivo.precio_unitario)) {
+        await updateDoc(doc(db, "insumos", insumoCatalogoActivo.id), {
+          precio_unitario: precioUnitarioNuevo,
+          actualizado_en: new Date().toLocaleDateString("es-CL"),
+        });
+      }
+    } else {
+      // 2. Si es un material nuevo escrito a mano y no existe -> guardarlo en el catálogo
+      const yaExiste = insumosLista.some(
+        (i) => i.nombre?.toLowerCase() === descLimpia.toLowerCase()
+      );
+      if (!yaExiste) {
+        await addDoc(collection(db, "insumos"), {
+          nombre: descLimpia,
+          categoria: "Tableros y Melaminas",
+          unidad: "Unidad",
+          precio_unitario: precioUnitarioNuevo,
+          actualizado_en: new Date().toLocaleDateString("es-CL"),
+          creado_en: serverTimestamp(),
+        });
+      }
+    }
+
+    // 3. Agregar a la lista de materiales del presupuesto actual
     setMateriales([
       ...materiales,
-      { descripcion: matDesc.trim(), cantidad: Number(matCant) || 1, costo: Number(matCosto) },
+      { descripcion: descLimpia, cantidad: cantNum, costo: costoTotalNum },
     ]);
+
     setMatDesc("");
     setMatCant(1);
     setMatCosto("");
-    setInsumoSeleccionadoId("");
+    setInsumoCatalogoActivo(null);
+    setMostrarSugerencias(false);
   };
+
 
   const eliminarMaterial = (index: number) => {
     setMateriales(materiales.filter((_, i) => i !== index));
@@ -355,28 +416,63 @@ export default function EditarPresupuestoPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
-                <input
-                  type="text"
-                  placeholder="Descripción material"
-                  value={matDesc}
-                  onChange={(e) => setMatDesc(e.target.value)}
-                  className="sm:col-span-6 p-2.5 border border-slate-300 rounded-md text-sm"
-                />
+                            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4 relative">
+                {/* INPUT CON AUTOCOMPLETADO EN VIVO */}
+                <div className="sm:col-span-6 relative">
+                  <input
+                    type="text"
+                    placeholder="Escribe material (ej: melamina, bisagra)..."
+                    value={matDesc}
+                    onFocus={() => setMostrarSugerencias(true)}
+                    onBlur={() => setTimeout(() => setMostrarSugerencias(false), 180)}
+                    onChange={(e) => {
+                      setMatDesc(e.target.value);
+                      setInsumoCatalogoActivo(null);
+                      setMostrarSugerencias(true);
+                    }}
+                    className="w-full p-2.5 border border-slate-300 rounded-md text-sm"
+                  />
+
+                  {/* LISTA FLOTANTE DE COINCIDENCIAS */}
+                  {mostrarSugerencias && sugerenciasInsumos.length > 0 && (
+                    <div className="absolute z-30 left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-lg shadow-xl max-h-52 overflow-y-auto">
+                      {sugerenciasInsumos.map((ins) => (
+                        <button
+                          key={ins.id}
+                          type="button"
+                          onMouseDown={() => seleccionarSugerencia(ins)}
+                          className="w-full text-left px-3 py-2 hover:bg-amber-50 border-b border-slate-100 flex items-center justify-between text-xs cursor-pointer"
+                        >
+                          <span className="font-bold text-slate-800">{ins.nombre}</span>
+                          <span className="text-emerald-700 font-bold whitespace-nowrap ml-2">
+                            {formatoCLP(ins.precio_unitario)} / {ins.unidad}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* CANTIDAD */}
                 <input
                   type="number"
                   min={1}
                   value={matCant}
-                  onChange={(e) => setMatCant(Number(e.target.value))}
+                  onChange={(e) => handleCambioCantidad(Number(e.target.value))}
                   className="sm:col-span-2 p-2.5 border border-slate-300 rounded-md text-sm text-center"
                 />
+
+                {/* COSTO TOTAL (EDITABLE SI SUBIÓ EL PRECIO) */}
                 <input
                   type="number"
-                  placeholder="Costo ($)"
+                  placeholder="Costo total ($)"
                   value={matCosto}
                   onChange={(e) => setMatCosto(e.target.value)}
                   className="sm:col-span-2 p-2.5 border border-slate-300 rounded-md text-sm"
+                  title="Si modificas este monto, se actualizará el precio en tu catálogo automáticamente"
                 />
+
+                {/* BOTÓN AÑADIR */}
                 <button
                   type="button"
                   onClick={agregarMaterial}
@@ -385,6 +481,7 @@ export default function EditarPresupuestoPage() {
                   + Añadir
                 </button>
               </div>
+
 
               {materiales.length > 0 && (
                 <table className="w-full text-left border-collapse text-sm mb-4">
