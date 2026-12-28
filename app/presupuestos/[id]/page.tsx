@@ -207,7 +207,6 @@ export default function FichaPresupuestoPage() {
             </p>
           </div>
         </div>
-{/* VISOR 3D INTERACTIVO (Se oculta automáticamente al imprimir PDF) */}
 {pedido.archivo_3d && (
   <Visor3D rutaArchivo={pedido.archivo_3d} titulo={pedido.nombre_proyecto} />
 )}
