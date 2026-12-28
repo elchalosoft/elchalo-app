@@ -223,25 +223,32 @@ export default function VerPresupuestoPage() {
         </div>
       </div>
 
-      {/* DOCUMENTO FORMAL / PDF */}
-      <div className="max-w-4xl mx-auto mt-6 bg-white p-10 rounded-xl shadow-md border-t-8 border-amber-400 relative overflow-hidden print:shadow-none print:mt-0 print:p-2">
-        {/* SELLO DE AGUA */}
-        <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
-          <span className="text-7xl font-black uppercase tracking-widest -rotate-12 text-slate-900">
-            elchalo muebles
-          </span>
+        {/* MARCA DE AGUA CENTRAL CON TU LOGO */}
+        <div className="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.08] z-0">
+          <img
+            src="/logo.png"
+            alt="Marca de agua elchalo muebles"
+            className="w-[420px] max-w-[80%] object-contain grayscale"
+          />
         </div>
 
-        {/* MEMBRETE SUPERIOR */}
-        <div className="flex flex-wrap justify-between items-start border-b-2 border-slate-200 pb-6 mb-6 relative z-10">
-          <div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-900">
-              elchalo <span className="text-amber-500">muebles</span>
-            </h1>
-            <p className="text-xs text-slate-500 mt-1">
-              Diseño y Fabricación de Muebles a Medida · Chonchi, Chiloé
-            </p>
-            <p className="text-xs text-slate-500">WhatsApp: +56 9 5005 9470</p>
+        {/* MEMBRETE SUPERIOR CON TU LOGO A LA IZQUIERDA */}
+        <div className="flex flex-wrap justify-between items-center border-b-2 border-slate-200 pb-6 mb-6 relative z-10 gap-4">
+          <div className="flex items-center gap-4">
+            <img
+              src="/logo.png"
+              alt="Logo elchalo muebles"
+              className="h-20 w-auto object-contain rounded"
+            />
+            <div>
+              <h1 className="text-2xl font-black tracking-tight text-slate-900">
+                elchalo <span className="text-amber-500">muebles</span>
+              </h1>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Diseño y Fabricación de Muebles a Medida · Chonchi, Chiloé
+              </p>
+              <p className="text-xs text-slate-500">WhatsApp: +56 9 5005 9470</p>
+            </div>
           </div>
 
           <div className="text-right">
@@ -255,6 +262,7 @@ export default function VerPresupuestoPage() {
             </div>
           </div>
         </div>
+
 
         {/* DATOS DEL CLIENTE Y PROYECTO */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 relative z-10 text-sm">
