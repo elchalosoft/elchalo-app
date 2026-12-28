@@ -324,6 +324,13 @@ export default function DashboardPage() {
                         >
                           ✏️ Editar
                         </Link>
+<Link
+  href={`/presupuestos/${p.id}/taller`}
+  className="text-emerald-700 hover:underline font-bold text-xs"
+>
+  🪚 Taller
+</Link>
+
                         <button
                           onClick={() => handleDuplicarPresupuesto(p)}
                           className="text-slate-600 hover:text-slate-900 font-bold text-xs cursor-pointer"

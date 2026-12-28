@@ -139,6 +139,13 @@ export default function FichaPresupuestoPage() {
           >
             ✏️ Editar Obra
           </Link>
+          <Link
+  href={`/presupuestos/${id}/taller`}
+  className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-md"
+>
+  🪚 Hoja de Taller
+</Link>
+
           <button
             onClick={handleEliminar}
             className="bg-red-950/60 border border-red-500/40 text-red-400 hover:bg-red-900/60 px-2.5 py-2 rounded-md cursor-pointer"
