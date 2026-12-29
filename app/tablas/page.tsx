@@ -135,9 +135,14 @@ export default function PlanillaCalculoPage() {
         ...(d.data() as Omit<HojaCalculo, "id">),
       }));
       setHojas(lista);
-      if (lista.length > 0 && !lista.some((h) => h.id === activoId)) {
+            const params = new URLSearchParams(window.location.search);
+      const hojaParam = params.get("hojaId");
+      if (hojaParam && lista.some((h) => h.id === hojaParam)) {
+        setActivoId(hojaParam);
+      } else if (lista.length > 0 && !lista.some((h) => h.id === activoId)) {
         setActivoId(lista[0].id);
       }
+
     });
 
     const qOrdenes = query(collection(db, "ordenes"), orderBy("creado_en", "desc"));
@@ -161,6 +166,14 @@ export default function PlanillaCalculoPage() {
   const handleCrearHoja = async () => {
     const nombre = prompt("Nombre de la Planilla / Proyecto:", "Despiece Planchas");
     if (!nombre || !nombre.trim()) return;
+    const params = new URLSearchParams(window.location.search);
+    const ordenPreId = params.get("ordenId") || "";
+    const ordenElegida = ordenes.find((o) => o.id === ordenPreId);
+    const nombreOrdenPre = ordenElegida
+      ? `#${ordenElegida.folio ? String(ordenElegida.folio).padStart(3, "0") : "---"} · ${
+          ordenElegida.nombre_proyecto
+        }`
+      : "";
 
     const docRef = await addDoc(collection(db, "planillas_taller"), {
       titulo: nombre.trim(),

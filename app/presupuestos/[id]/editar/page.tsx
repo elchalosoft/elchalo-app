@@ -12,6 +12,7 @@ import {
   onSnapshot,
   query,
   orderBy,
+  where,
 } from "firebase/firestore";
 import { auth, db } from "../../../../lib/firebase";
 import { useRouter } from "next/navigation";
@@ -58,6 +59,9 @@ export default function EditarPresupuestoPage() {
   const [kmCliente, setKmCliente] = useState(15);
   const [tipoAcceso, setTipoAcceso] = useState("normal");
   const [folio, setFolio] = useState<number | null>(null);
+  const [planillasProyecto, setPlanillasProyecto] = useState<any[]>([]);
+const [verListadoApuntes, setVerListadoApuntes] = useState(false);
+
 
   // 1. SEGURIDAD Y LECTURA DE ID DESDE URL (/presupuestos/[id]/editar)
   useEffect(() => {
@@ -112,8 +116,15 @@ export default function EditarPresupuestoPage() {
     const unsubInsumos = onSnapshot(qInsumos, (snap) => {
       setInsumosLista(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
     });
+ const qPlanillas = query(
+   collection(db, "planillas_taller"),
+   where("orden_id", "==", id)
+ );
+ const unsubPlanillas = onSnapshot(qPlanillas, (snap) => {
+   setPlanillasProyecto(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+ });
 
-    return () => unsubInsumos();
+   return () => { unsubInsumos(); unsubPlanillas(); };
   }, [user, id, router]);
 
   const handleSeleccionarInsumo = (idInsumo: string, cantidadActual: number) => {
@@ -277,6 +288,56 @@ export default function EditarPresupuestoPage() {
             ← Cancelar y volver al PDF
           </Link>
         </div>
+       <div className="flex items-center gap-3">
+         <button
+           type="button"
+           onClick={() => setVerListadoApuntes(!verListadoApuntes)}
+           className="bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer shadow"
+         >
+           📐 Apuntes ({planillasProyecto.length}) {verListadoApuntes ? "▲" : "▼"}
+         </button>
+
+         <Link
+           href={`/presupuestos/${id}`}
+           className="text-sm font-bold text-slate-600 hover:text-slate-900"
+         >
+           ← Cancelar y volver al PDF
+         </Link>
+       </div>
+     {verListadoApuntes && (
+       <div className="mb-6 bg-amber-50 border border-amber-300 p-4 rounded-xl shadow-sm">
+         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+           <h2 className="text-xs font-bold text-amber-950 uppercase">
+             📊 Hojas de Cálculo y Apuntes Vinculados a este Proyecto
+           </h2>
+           <Link
+             href={`/tablas?ordenId=${id}`}
+             className="bg-slate-900 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-md hover:bg-slate-800"
+           >
+             + Crear Nueva Hoja para esta Obra
+           </Link>
+         </div>
+
+         {planillasProyecto.length > 0 ? (
+           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+             {planillasProyecto.map((hoja) => (
+               <Link
+                 key={hoja.id}
+                 href={`/tablas?hojaId=${hoja.id}`}
+                 className="bg-white hover:bg-amber-100/60 border border-amber-200 p-3 rounded-lg flex items-center justify-between text-xs font-bold text-slate-800 transition"
+               >
+                 <span className="truncate">📄 {hoja.titulo}</span>
+                 <span className="text-blue-600 ml-2 shrink-0">Abrir →</span>
+               </Link>
+             ))}
+           </div>
+         ) : (
+           <p className="text-xs text-amber-800 italic">
+             Este proyecto aún no tiene hojas de cálculo vinculadas. Haz clic en "+ Crear Nueva Hoja para esta Obra".
+           </p>
+         )}
+       </div>
+     )}
 
         <form onSubmit={handleActualizarPresupuesto} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* COLUMNA IZQUIERDA (2/3) */}
