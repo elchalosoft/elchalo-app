@@ -145,6 +145,19 @@ export default function VerPresupuestoPage() {
       `• Saldo Pendiente: *${formatoCLP(pedido.saldo_pendiente || 0)}*\n\n` +
       `Quedo atento a tus comentarios. ¡Saludos desde Chonchi!`
   );
+    const handleImprimirPDF = () => {
+    const tituloOriginal = document.title;
+    const numeroFolio = pedido.folio
+      ? String(pedido.folio).padStart(3, "0")
+      : id.slice(0, 6).toUpperCase();
+
+    document.title = `Cotización ${numeroFolio}`;
+    window.print();
+    setTimeout(() => {
+      document.title = tituloOriginal;
+    }, 1000);
+  };
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 pb-12 print:bg-white print:pb-0">
       {/* BARRA SUPERIOR DE ACCIONES */}
@@ -193,11 +206,12 @@ export default function VerPresupuestoPage() {
           </a>
 
           <button
-            onClick={() => window.print()}
+            onClick={handleImprimirPDF}
             className="bg-amber-400 hover:bg-amber-500 text-slate-900 px-3 py-2 rounded-md cursor-pointer"
           >
             📄 Imprimir / PDF
           </button>
+
 
           <Link
             href={`/presupuestos/${id}/taller`}
